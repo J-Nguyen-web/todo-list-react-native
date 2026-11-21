@@ -8,7 +8,7 @@ import { useTasks } from "../context/TaskContext.js";
 import { useCategories } from "../context/CategoryContext.js";
 import { createTask } from "../services/taskServices.js";
 import { useNavigation, useRoute } from "@react-navigation/native";
-import DateTimePicker from "@react-native-community/datetimepicker"
+// import DateTimePicker from "@react-native-community/datetimepicker"
 import createCategoryService from "../services/categoryService.js";
 
 export default function TaskCreateScreen() {
@@ -334,7 +334,7 @@ export default function TaskCreateScreen() {
                             <FontAwesome name='calendar' size={18} color='#666' />
                             <Text>rendered date</Text>
                         </TouchableOpacity>
-                        {showDatePicker && (
+                        {/* {showDatePicker && (
                             <DateTimePicker
                                 value={date}
                                 mode="date"
@@ -345,7 +345,7 @@ export default function TaskCreateScreen() {
                                     }
                                 }
                             />
-                        )}
+                        )} */}
 
                         <TouchableOpacity
                             style={styles.dateField} 
@@ -354,7 +354,7 @@ export default function TaskCreateScreen() {
                             <Feather name='clock' size={18} color='#666' />
                             <Text>rendered tim</Text>
                         </TouchableOpacity>
-                        {showDatePicker && (
+                        {/* {showDatePicker && (
                             <DateTimePicker
                                 value={date}
                                 mode="date"
@@ -365,7 +365,7 @@ export default function TaskCreateScreen() {
                                     }
                                 }
                             />
-                        )}                        
+                        )}                         */}
                     </View>
                 </View>
             </View>            
