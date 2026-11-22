@@ -13,10 +13,15 @@ const Tabs = createBottomTabNavigator();
 
 export default function TabNavigator() {
     return (
-        <Tabs.Navigator screenOptions={{
-            tabBarStyle: {paddingTop:8 ,},
-            tabBarLabelStyle: {fontSize: 14},
-        }}>
+        <Tabs.Navigator 
+            screenOptions={{
+                tabBarStyle: {paddingTop:8 ,},
+                tabBarLabelStyle: {fontSize: 14},
+            }}
+            backBehavior='history'>
+                {/* that keep record of the last visited screens and decide where navigate.goBack() will lead
+                that allows even Tab Screens(which are main top screens and there is nothing to go back to)
+                to go back to the previously visited screen */}
             <Tabs.Screen name="HomeNavigator" component={HomeNavigator} options={{
                 headerShown: false,
                 title: "Daily",

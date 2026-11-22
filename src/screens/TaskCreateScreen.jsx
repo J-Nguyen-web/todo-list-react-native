@@ -15,7 +15,7 @@ export default function TaskCreateScreen() {
 
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
-    const [ task, setTask ] = useState('');
+    const [task, setTask] = useState('');
     const [subtasks, setSubtasks] = useState([]);
     const [subtaskTitle, setSubtaskTitle] = useState('');
     const [category, setCategory] = useState([]);
@@ -100,66 +100,6 @@ export default function TaskCreateScreen() {
                 subtasks,
             })
 
-                // const taskResult = await txn.runAsync(
-                //     `
-                //     INSERT INTO tasks (
-                //         title,
-                //         description,
-                //         category_id
-                //         completed,
-                //         schedule_type,
-                //         date,
-                //         start_time,
-                //         end_time,
-                //         recurrence_type,
-                //         recurrence_date,
-                //         created_at,
-                //         updated_at
-                //     -- thats the row with the keys
-                //     )
-                //     VALUES (?, ?, ? ,? ,?, ?, ? ,? ,?, ? ,? ,?)
-                //     -- question marks represents the properties (title, description, completed, created_at, updated_at)
-                    
-                //     `,
-                //     task.title,
-                //     task.description || null,
-                //     task.categoryId || null,
-                //     0,
-                //     task.scheduleType || "none",
-                //     task.date || null,
-                //     task.startTime || null,
-                //     task.endTime || null,
-                //     task.recurrenceType || "none",
-                //     task.recurrenceData
-                //         ? JSON.stringify(task.recurrenceData)
-                //         : null,
-                //     now,
-                //     now
-                // );
-                
-                // const taskId = taskResult.lastInsertRowId;
-
-                // for (let i = 0; i< task.subtask.length; i++) {
-                //     const subtask = task.subtasks[i];
-
-                //     await txn.runAsync(
-                //         `
-                //         INSERT INTO subtasks (
-                //             task_id,
-                //             title,
-                //             completed,
-                //             position
-                //         )
-                //             VALUES (?, ?, ?, ?)
-                //         `,
-                //         taskId,
-                //         subtask.title,
-                //         0,
-                //         i
-                //     );
-                // }
-                // return taskId;
-            // });
             navigation.navigate("AllTasks");
             setTitle("");
             setDescription("");
@@ -174,7 +114,27 @@ export default function TaskCreateScreen() {
             }
         }
     }
-    
+
+    function handleCloseScreen() {
+        if(isEdit) {
+            navigation.setParams( {taskId: undefined})
+            // taskId се запазва в setParams, за това трябва explicitly да се изчисти
+            setTitle('')
+            setDescription('')
+            setCategory([])            
+            navigation.goBack()
+            return;
+        }
+        
+        if(navigation.canGoBack()) { // that check the backBehavior='history' in the Tab.Navigator
+            navigation.goBack();
+        } else {
+            navigation.navigate('HomeNavigator');
+        }
+        
+   
+    }
+
     function handleAddSubtasks(){
         setSubtasks((currentSubtasks) => [
             ...currentSubtasks,
@@ -217,9 +177,9 @@ export default function TaskCreateScreen() {
                     keyboardShouldPersistTaps = 'always'>
             <View>
                 <View style={styles.header}>
-                    <View>
+                    <TouchableOpacity onPress={handleCloseScreen}>
                         <AntDesign name="close" size={25} color='black' />
-                    </View>
+                    </TouchableOpacity>
                     <Text style={styles.title}>{isEdit ? "Edit Task" : "Create Task"}</Text>
                     <TouchableOpacity onPress={handleCreateTask}>
                         <Text style={styles.save}>
