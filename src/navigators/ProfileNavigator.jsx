@@ -10,10 +10,20 @@ export default function ProfileNavigator() {
             <Stack.Screen 
                 name="Profile"
                 component={ProfileScreen}
+                options={{
+                    headerShown: false,
+                    title: "My Section",
+                    headerTitleAlign: 'center',
+                }}
             />
             <Stack.Screen 
                 name="MyCategories"
                 component={MyCategories}
+                options={{
+                    headerShown: false,
+                    title: "My Section",
+                    headerTitleAlign: 'center',
+                }}
             />
             {/* <Stack.Screen 
                 name="Import"

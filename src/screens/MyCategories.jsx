@@ -1,29 +1,27 @@
-import { FlatList, StyleSheet, View, Text, TouchableOpacity } from "react-native";
-import { useEffect, useState } from "react";
 import { globalColor } from "../globalStyles.js";
-import { AntDesign } from "@expo/vector-icons";
-import { useTasks } from "../context/TaskContext.js";
+import { AntDesign, Entypo } from "@expo/vector-icons";
 import { useCategories } from "../context/CategoryContext.js";
-import categoriesGroup from "../util/categoriesGroup.js";
-import CardCategory from "../components/CardCategory.jsx";
 import CardCategoryOptions from "../components/CardCategoryOptions.jsx";
+import { useNavigation } from "@react-navigation/native";
+import { FlatList, StyleSheet, View, Text, TouchableOpacity } from "react-native";
 
 export default function MyCategories() {
 
     const { categories } = useCategories();
+    const navigation = useNavigation();
     
     return (
         <View style={styles.container}>
                 <View style={styles.header}>
-                    <View>
-                        <AntDesign name="close" size={25} color='black' />
-                    </View>
+                    <TouchableOpacity onPress={() => navigation.goBack()}>
+                        <Entypo name="chevron-thin-left" size={25} color='black' />
+                    </TouchableOpacity>
                     <Text style={styles.title}>
-                        My Section
+                        My Categories
                     </Text>
                     <TouchableOpacity style={styles.save}>
                         <Text>
-                            Edit
+                            
                         </Text>
                     </TouchableOpacity>
                 </View>
