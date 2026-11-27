@@ -243,6 +243,7 @@ export default function HomeNavigator() {
                     ]}
                     style={styles.fade}
                 />
+                {/* todo depending from the day greeting change */}
                 <View style={styles.greeting}>
                     <Text style={{fontSize: 25}}>
                         {greeting},

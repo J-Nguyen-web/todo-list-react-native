@@ -64,5 +64,17 @@ export async function migrateDbIfNeeded(db) {
                 REFERENCES tasks(id)
                 ON DELETE CASCADE
         );
+
+        CREATE TABLE IF NOT EXISTS app_settings (
+            id INTEGER PRIMARY KEY CHECK (id = 1),
+
+            greeting TEXT NOT NULL DEFAULT 'Be productive!',
+            background_image TEXT,
+
+            theme_color TEXT NOT NULL DEFAULT '#000000'
+        );
+        
+        INSERT OR IGNORE INTO app_settings (id)
+        VALUES (1);
     `);
 }
