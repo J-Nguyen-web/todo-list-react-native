@@ -1,6 +1,7 @@
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { globalColor } from "../globalStyles.js";
+import { FontAwesome6, MaterialIcons } from "@expo/vector-icons";
 
 export default function ProfileScreen() {
 
@@ -19,9 +20,20 @@ function Divider() {
                 <Divider />
             </View>
             <View>
-                <TouchableOpacity onPress={() => navigation.navigate("MyCategories")}>
-                    <Text>Edit My Categories</Text>
+                <TouchableOpacity style={styles.actions} onPress={() => navigation.navigate("MyCategories")}>
+                    <FontAwesome6 name="list-alt" size={25} color='black' />
+                    <Text style={{fontSize: 18}}>Edit My Categories</Text>
+                    <MaterialIcons name="chevron-right" size={25} color='black' />
                 </TouchableOpacity>
+                <TouchableOpacity style={styles.actions} onPress={() => navigation.navigate("MyCategories")}>
+                    <Text style={{fontSize: 18}}>Edit Background image</Text>
+                    <MaterialIcons name="chevron-right" size={25} color='black' />
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.actions} onPress={() => navigation.navigate("MyCategories")}>
+                    <FontAwesome6 name="palette" size={25} color='black' />
+                    <Text style={{fontSize: 18}}>Edit color theme</Text>
+                    <MaterialIcons name="chevron-right" size={25} color='black' />
+                </TouchableOpacity>                
             </View>                
         </View>
     );
@@ -74,7 +86,7 @@ const styles = StyleSheet.create({
     actions: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 15,
+        justifyContent: 'space-between',
     },
     
     categoryButton: {
