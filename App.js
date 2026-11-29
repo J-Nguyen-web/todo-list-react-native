@@ -8,6 +8,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { SQLiteProvider } from 'expo-sqlite';
 import { migrateDbIfNeeded } from './src/database/migrations.js';
 import { TaskProvider } from './src/context/TaskContext.js';
+import { ThemeProvider } from './src/context/ThemeContext.js';
 
 enableScreens();
 
@@ -20,12 +21,14 @@ export default function App() {
     >
         <CategoryProvider>
             <TaskProvider>
-                <SafeAreaProvider>
-                    <NavigationContainer>
-                        <StatusBar style='auto'/>
+                <ThemeProvider>
+                    <SafeAreaProvider>
+                        <NavigationContainer>
+                            <StatusBar style='auto'/>
                                 <RootNavigator />
-                    </NavigationContainer>
-                </SafeAreaProvider>
+                        </NavigationContainer>
+                    </SafeAreaProvider>
+                </ThemeProvider>
             </TaskProvider>
         </CategoryProvider>        
     </SQLiteProvider>

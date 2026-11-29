@@ -1,5 +1,6 @@
 import { useSQLiteContext } from "expo-sqlite";
-import { useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
+import { getThemeService, updateThemeService } from "../services/themeService.js";
 
 const ThemeContext = createContext();
 

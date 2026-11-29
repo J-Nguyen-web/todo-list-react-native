@@ -15,23 +15,18 @@ import CardFavCategories from "../components/CardFavCategories.jsx";
 import CardTaskWithGestures from "../components/CardTaskWithGesture.jsx"
 import Animated, {useAnimatedStyle, useSharedValue, withTiming} from "react-native-reanimated"
 import CardTask from "../components/CardTask.jsx";
+import { useTheme } from "../context/ThemeContext.js";
 
 
 const greeting = 'Good Morning' // todo changable depending on the hours of the day
 const username = 'Nguyen' // todo changable depending on the user.username
 const message = 'Be productive' // todo different message depending from the time
 
-const SCREEN_WIDTH = Dimensions.get('window').width;
-const backgroundImage = require('../../assets/HJZTBMVW8AEeDLM.jpg');
-const imageSource = Image.resolveAssetSource(backgroundImage);
-const IMAGE_HEIGHT = SCREEN_WIDTH * (imageSource.height / imageSource.width);
-const FADE_HEIGHT = 160; // fade starts 160 units before image ends
 
 export default function HomeNavigator() {
     
     const ROW_GAP = 6;
     const favListRef = useRef(null);
-    // const [favCategories, setFavCategories] = useState(); // todo favCategories
     const [pendingRevealId, setPendingRevealId] = useState(null);
     const [canScrollLeft, setCanScrollLeft] = useState(false);
     const [canScrollRight, setCanScrollRight] = useState(false);
@@ -39,6 +34,12 @@ export default function HomeNavigator() {
     const [activeTaskId, setActiveTaskId] = useState(null);
     const { tasks, tasksReorder, removeTask } = useTasks();
     const { categories } = useCategories();
+    const { theme } = useTheme();
+    const SCREEN_WIDTH = Dimensions.get('window').width;
+    const backgroundImage = theme.background_image ? { uri: theme.background_image} : require('../../assets/HJZTBMVW8AEeDLM.jpg');
+    const imageSource = Image.resolveAssetSource(backgroundImage);
+    const IMAGE_HEIGHT = SCREEN_WIDTH * (imageSource.height / imageSource.width);
+    const FADE_HEIGHT = 160; // fade starts 160 units before image ends
     const navigation = useNavigation();
 
 
@@ -232,7 +233,7 @@ export default function HomeNavigator() {
             <View style={styles.container}>
                 <Image
                     source={backgroundImage}
-                    style={styles.backgroundImage}
+                    style={[styles.backgroundImage,{width: SCREEN_WIDTH,height: IMAGE_HEIGHT,}]}
                     resizeMode="contain"
                 />
 
@@ -241,7 +242,7 @@ export default function HomeNavigator() {
                         'rgba(245, 245, 245, 0)',
                         "#ffffff"
                     ]}
-                    style={styles.fade}
+                    style={[styles.fade, {top: IMAGE_HEIGHT - FADE_HEIGHT,height: FADE_HEIGHT}]}// fade само on bottom of the image
                 />
                 {/* todo depending from the day greeting change */}
                 <View style={styles.greeting}>
@@ -413,17 +414,12 @@ const styles = StyleSheet.create({
         position: 'absolute',
         top: 0,
         left: 0,
-
-        width: SCREEN_WIDTH,
-        height: IMAGE_HEIGHT,
     },
     
     fade: {
         position: 'absolute',
-        top: IMAGE_HEIGHT - FADE_HEIGHT, // fade само on bottom of the image
         left: 0,
         right: 0,
-        height: FADE_HEIGHT
     },
 
     greeting: {
@@ -494,7 +490,7 @@ const styles = StyleSheet.create({
         width: 58,
         height: 58,
         borderRadius: 14,
-        backgroundColor: '#fffffff',
+        backgroundColor: '#ffffff',
         justifyContent: 'center',
         alignItems: 'center',
     },
