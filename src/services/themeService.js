@@ -1,5 +1,5 @@
 export async function getThemeService(db) {
-    return await db.getFirstASync( // retrieve first single setting record
+    return await db.getFirstAsync( // retrieve first single setting record
         `
         SELECT * FROM app_settings
         WHERE id=1

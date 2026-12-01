@@ -23,14 +23,18 @@ export function ThemeProvider({ children }) {
     }, []);
 
     async function loadTheme() {
-        const loaded = await getThemeService(db);
+        try {
+            const loaded = await getThemeService(db);
 
-        if(loaded) {
-            setDraftTheme(loaded);
-            setSavedTheme(loaded);
+            if(loaded) {
+                setDraftTheme(loaded);
+                setSavedTheme(loaded);
+            }            
+        } catch (error) {
+            console.error('Failed to load theme', error)
+        } finally {
+            setIsLoading(false);            
         }
-
-        setIsLoading(false);
     }
 
     function beginThemeEdit() {

@@ -29,7 +29,7 @@ function Divider() {
                     <Text style={{fontSize: 18}}>Edit Background image</Text>
                     <MaterialIcons name="chevron-right" size={25} color='black' />
                 </TouchableOpacity>
-                <TouchableOpacity style={styles.actions} onPress={() => navigation.navigate("MyCategories")}>
+                <TouchableOpacity style={styles.actions} onPress={() => navigation.navigate("ThemeEditorScreen")}>
                     <FontAwesome6 name="palette" size={25} color='black' />
                     <Text style={{fontSize: 18}}>Edit color theme</Text>
                     <MaterialIcons name="chevron-right" size={25} color='black' />

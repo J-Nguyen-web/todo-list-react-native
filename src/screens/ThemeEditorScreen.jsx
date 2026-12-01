@@ -1,0 +1,183 @@
+import { LinearGradient } from "expo-linear-gradient";
+import {  Dimensions,  Image,  StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { useNavigation } from "@react-navigation/native";
+import Heading from "../components/ui/Heading.jsx";
+import { useTheme } from "../context/ThemeContext.js";
+import { globalColor } from "../globalStyles.js";
+import { FontAwesome6 } from "@expo/vector-icons";
+
+
+export default function HomeNavigator() {
+    
+    const { theme } = useTheme();
+
+
+    const SCREEN_WIDTH = Dimensions.get('window').width;
+    const backgroundImage = theme.background_image ? { uri: theme.background_image} : require('../../assets/HJZTBMVW8AEeDLM.jpg');
+    const imageSource = Image.resolveAssetSource(backgroundImage);
+    const IMAGE_HEIGHT = SCREEN_WIDTH * (imageSource.height / imageSource.width);
+    const FADE_HEIGHT = 160; // fade starts 160 units before image ends
+
+    const navigation = useNavigation();
+
+    function handleGreetingColor() {
+        
+    }
+    function handleDailyTasksColor() {
+        
+    }
+    function handleFavCategoryColor() {
+        
+    }
+    function handleEditMessege() {
+        
+    }
+    function handleSaveTheme() {
+        
+    }
+
+    
+
+    return (
+        <SafeAreaView 
+            style={{flex: 1, backgroundColor: '#ffffff'}}
+            edges={['left', 'right']}
+        >
+            <View style={styles.container}>
+                <Image
+                    source={backgroundImage}
+                    style={[styles.backgroundImage,{width: SCREEN_WIDTH,height: IMAGE_HEIGHT,}]}
+                    resizeMode="contain"
+                />
+
+                <LinearGradient
+                    colors={[
+                        'rgba(245, 245, 245, 0)',
+                        "#ffffff"
+                    ]}
+                    style={[styles.fade, {top: IMAGE_HEIGHT - FADE_HEIGHT,height: FADE_HEIGHT}]}// fade само on bottom of the image
+                />
+                <View style={styles.greeting}>
+                    <TouchableOpacity onPress={handleGreetingColor} style={styles.editLine}>
+                        <Text style={{fontSize: 25}}>
+                            Edit Greeting color
+                        </Text>                            
+                        <FontAwesome6 name="edit" size={22} color='' />
+                    </TouchableOpacity>                     
+                    <TouchableOpacity onPress={handleEditMessege} style={styles.editLine}>
+                        <Text style={{fontSize: 15}}>
+                            Edit motivation messege
+                        </Text>                             
+                    <FontAwesome6 name="edit" size={22} color='' />
+                    </TouchableOpacity> 
+                </View>
+                <View style={styles.taskContainer}>
+                    <View style={styles.favoriteCategories}>
+                        <View style={styles.homeTaskHeader}>
+                            <Heading>Edit Favorite Categories Color</Heading>
+                            <TouchableOpacity onPress={handleFavCategoryColor}>
+                                <Heading>Edit</Heading>                             
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+                    <View style={styles.dayliTasks}>
+                        <View style={styles.homeTaskHeader}>
+                            <Heading>Edit Daily Tasks Color</Heading>
+                            <TouchableOpacity onPress={handleDailyTasksColor}>
+                                <Heading>Edit</Heading>                             
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+                <View>
+                    <TouchableOpacity style={styles.createButton} onPress={handleSaveTheme}>
+                        <Text style={{fontSize: 22}}>
+                            Save Theme
+                        </Text>
+                    </TouchableOpacity>
+                </View>
+                </View>
+            </View>
+        </SafeAreaView>
+    );
+}
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+    },
+
+    backgroundImage: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+    },
+    
+    fade: {
+        position: 'absolute',
+        left: 0,
+        right: 0,
+    },
+
+    editLine: {
+        flexDirection: 'row',
+        gap: 18,
+    },
+
+    greeting: {
+        alignSelf: 'flex-start',
+        backgroundColor: 'rgba(255, 255, 255, 0.5)',
+        borderRadius: 26,
+        paddingHorizontal: 15,
+        paddingVertical: 8,
+        margin: 15,
+        top: 150,
+        gap: 18,
+    },
+
+    taskContainer: {
+        position: 'absolute',
+        bottom: 0,
+        backgroundColor: '#fff  ',
+        width: '100%',
+        height: '60%',
+        borderTopRightRadius: 30,
+        borderTopLeftRadius: 30,
+        justifyContent: 'flex-start',
+        alignItems: 'center',
+        gap: 20,
+    },
+
+    favoriteCategories: {
+        backgroundColor: '#fff',
+        width: '100%',
+        height: '30%',
+    },
+
+    dayliTasks: {
+        flex: 1,
+        backgroundColor: '#fff',
+        width: '100%',
+        justifyContent: 'space-between',
+    },
+
+    homeTaskHeader: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        paddingBottom: 8,
+        marginHorizontal:18,
+        fontWeight: 800,
+        backgroundColor: '#fff'
+
+    },
+    
+    createButton: {
+        backgroundColor: globalColor.orange,
+        borderRadius: 26,
+        padding: 8,
+        marginBottom: 18,
+        paddingHorizontal: 14,
+        textAlign: 'center',
+        alignSelf: 'center',
+    },
+})

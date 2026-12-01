@@ -231,11 +231,11 @@ export default function HomeNavigator() {
     
     function getTimeGreeting () {
         const hour = new Date().getHours();
+        if(hour < 6) return 'You should be sleeping';
 
-        if(hour < 12 && hour > 5) return 'Good Morning';
+        if(hour < 12) return 'Good Morning';
         if(hour < 18) return 'Good afternoon';
         if(hour < 23) return 'Good evening';
-        return 'You should be sleeping'
     }
 
     return (
@@ -257,7 +257,6 @@ export default function HomeNavigator() {
                     ]}
                     style={[styles.fade, {top: IMAGE_HEIGHT - FADE_HEIGHT,height: FADE_HEIGHT}]}// fade само on bottom of the image
                 />
-                {/* todo depending from the day greeting change */}
                 <View style={styles.greeting}>
                     <Text style={{fontSize: 25}}>
                         {getTimeGreeting()},
