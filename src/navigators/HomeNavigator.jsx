@@ -25,21 +25,26 @@ const message = 'Be productive' // todo different message depending from the tim
 
 export default function HomeNavigator() {
     
+    const { tasks, tasksReorder, removeTask } = useTasks();
+    const { categories } = useCategories();
+    const { theme } = useTheme();
+
     const ROW_GAP = 6;
     const favListRef = useRef(null);
+    const favCategories = categories.filter( category => category.favorite === 1)
+
     const [pendingRevealId, setPendingRevealId] = useState(null);
     const [canScrollLeft, setCanScrollLeft] = useState(false);
     const [canScrollRight, setCanScrollRight] = useState(false);
     const [rowHeight, setRowHeight] = useState({}); // rowHeight will be detected from onLayout in Animated.View
     const [activeTaskId, setActiveTaskId] = useState(null);
-    const { tasks, tasksReorder, removeTask } = useTasks();
-    const { categories } = useCategories();
-    const { theme } = useTheme();
+
     const SCREEN_WIDTH = Dimensions.get('window').width;
     const backgroundImage = theme.background_image ? { uri: theme.background_image} : require('../../assets/HJZTBMVW8AEeDLM.jpg');
     const imageSource = Image.resolveAssetSource(backgroundImage);
     const IMAGE_HEIGHT = SCREEN_WIDTH * (imageSource.height / imageSource.width);
     const FADE_HEIGHT = 160; // fade starts 160 units before image ends
+
     const navigation = useNavigation();
 
 
@@ -209,7 +214,6 @@ export default function HomeNavigator() {
             dragReleaseTimerRef.current = null;
         }, 180)
     }
-    const favCategories = categories.filter( category => category.favorite === 1)
 
     function handleCategoryTasks(item){
         navigation.navigate("AllTasks", { categoryId: item.id})
@@ -223,6 +227,15 @@ export default function HomeNavigator() {
 
         setCanScrollLeft(offsetX > 5);
         setCanScrollRight(maxOffset > 5 && offsetX < maxOffset - 5);
+    }
+    
+    function getTimeGreeting () {
+        const hour = new Date().getHours();
+
+        if(hour < 12 && hour > 5) return 'Good Morning';
+        if(hour < 18) return 'Good afternoon';
+        if(hour < 23) return 'Good evening';
+        return 'You should be sleeping'
     }
 
     return (
@@ -247,7 +260,7 @@ export default function HomeNavigator() {
                 {/* todo depending from the day greeting change */}
                 <View style={styles.greeting}>
                     <Text style={{fontSize: 25}}>
-                        {greeting},
+                        {getTimeGreeting()},
                     </Text>
                     <Text style={{fontSize: 30}}>
                         {username}
