@@ -68,10 +68,12 @@ export async function migrateDbIfNeeded(db) {
         CREATE TABLE IF NOT EXISTS app_settings (
             id INTEGER PRIMARY KEY CHECK (id = 1),
 
-            greeting TEXT NOT NULL DEFAULT 'Be productive!',
+            motivation_message TEXT NOT NULL DEFAULT 'Be productive!',
             background_image TEXT,
 
-            theme_color TEXT NOT NULL DEFAULT '#000000'
+            greeting_color TEXT NOT NULL DEFAULT '#000000',
+            daily_tasks_color TEXT NOT NULL DEFAULT '#000000',
+            fav_category_color TEXT NOT NULL DEFAULT '#000000'
         );
         
         INSERT OR IGNORE INTO app_settings (id)

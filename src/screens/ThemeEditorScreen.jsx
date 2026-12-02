@@ -1,16 +1,21 @@
 import { LinearGradient } from "expo-linear-gradient";
-import {  Dimensions,  Image,  StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Dimensions, Modal, Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
-import Heading from "../components/ui/Heading.jsx";
 import { useTheme } from "../context/ThemeContext.js";
 import { globalColor } from "../globalStyles.js";
 import { FontAwesome6 } from "@expo/vector-icons";
+import Heading from "../components/ui/Heading.jsx";
+import ColorPicker, {Panel1, HueSlider, Preview} from "reanimated-color-picker";
+import { useState } from "react";
 
 
 export default function HomeNavigator() {
     
-    const { theme } = useTheme();
+    const { theme, updateDraftTheme } = useTheme();
+
+    const [showPalette, setShowPalette] = useState(false);
+    const [selectedColor, setSelectedColor] = useState();
 
 
     const SCREEN_WIDTH = Dimensions.get('window').width;
@@ -22,7 +27,12 @@ export default function HomeNavigator() {
     const navigation = useNavigation();
 
     function handleGreetingColor() {
-        
+        setSelectedColor(theme.greeting_color);
+        setShowPalette(true);
+    }
+    function handleApplyGreetingColor() {
+        updateDraftTheme('greeting_color', selectedColor)
+        setShowPalette(false);
     }
     function handleDailyTasksColor() {
         
@@ -89,7 +99,36 @@ export default function HomeNavigator() {
                             </TouchableOpacity>
                         </View>
                     </View>
+                    <Modal
+                        visible={showPalette}
+                        transparent
+                        animationType="fade"
+                        onRequestClose={() => setShowPalette(false)}
+                    >
+                        <View style={styles.modalContainer}>
+                            <View style={styles.palette}>
+                                <ColorPicker 
+                                    value={selectedColor}
+                                    onCompleteJS={({ hex }) => setSelectedColor(hex)}
+                                    style={{ width: '100%', gap: 20}}
+                                >
+                                    <Preview />
+                                    <Panel1 style={{ height: 200}} />
+                                    <HueSlider />
+                                </ColorPicker>
+
+                                <TouchableOpacity onPress={{handleApplyGreetingColor}}>
+                                    <Text>Apply</Text>
+                                </TouchableOpacity>
+
+                                <TouchableOpacity onPress={() => setShowPalette(false)}>
+                                    <Text>Dismiss</Text>
+                                </TouchableOpacity>
+                            </View>
+                        </View>
+                    </Modal>
                 <View>
+
                     <TouchableOpacity style={styles.createButton} onPress={handleSaveTheme}>
                         <Text style={{fontSize: 22}}>
                             Save Theme
@@ -180,4 +219,18 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         alignSelf: 'center',
     },
+
+    modalContainer: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: 'rgba(0,0,0,0.6)',
+    },
+    palette: {
+        width: '85%',
+        padding: 20,
+        backgroundColor: '#fff',
+        borderRadius: 20,
+        gap: 20,
+    }
 })

@@ -19,19 +19,21 @@ function Divider() {
                 </Text>
                 <Divider />
             </View>
-            <View>
+            <View style={{gap: 16}}>
                 <TouchableOpacity style={styles.actions} onPress={() => navigation.navigate("MyCategories")}>
-                    <FontAwesome6 name="list-alt" size={25} color='black' />
-                    <Text style={{fontSize: 18}}>Edit My Categories</Text>
-                    <MaterialIcons name="chevron-right" size={25} color='black' />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.actions} onPress={() => navigation.navigate("MyCategories")}>
-                    <Text style={{fontSize: 18}}>Edit Background image</Text>
+                    <View style={{flexDirection: 'row', gap: 16,}}>
+                        <FontAwesome6 name="list-alt" size={20} color='orange' />
+                        <Text style={{fontSize: 18, fontWeight: 'bold'}}>Edit My Categories</Text>
+                    </View>                    
                     <MaterialIcons name="chevron-right" size={25} color='black' />
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.actions} onPress={() => navigation.navigate("ThemeEditorScreen")}>
-                    <FontAwesome6 name="palette" size={25} color='black' />
-                    <Text style={{fontSize: 18}}>Edit color theme</Text>
+                    {/* <FontAwesome6 name="palette" size={25} color='black' /> */}
+                    <View style={{flexDirection: 'row', gap: 16,}}>
+                        <Text>🎨</Text>
+                        <Text style={{fontSize: 18, fontWeight: 'bold'}}>Edit theme</Text>                        
+                    </View>
+
                     <MaterialIcons name="chevron-right" size={25} color='black' />
                 </TouchableOpacity>                
             </View>                
