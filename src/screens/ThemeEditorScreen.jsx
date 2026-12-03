@@ -15,7 +15,8 @@ export default function HomeNavigator() {
     const { theme, updateDraftTheme } = useTheme();
 
     const [showPalette, setShowPalette] = useState(false);
-    const [selectedColor, setSelectedColor] = useState();
+    const [activeColorKey, setActiveColorKey] = useState(null); // which setting will be edit   
+    const [selectedColor, setSelectedColor] = useState('#000000');
 
 
     const SCREEN_WIDTH = Dimensions.get('window').width;
@@ -26,14 +27,21 @@ export default function HomeNavigator() {
 
     const navigation = useNavigation();
 
-    function handleGreetingColor() {
-        setSelectedColor(theme.greeting_color);
-        setShowPalette(true);
+    function openColorPalette(colorKey) {
+        setActiveColorKey(colorKey)
+        setSelectedColor(theme[colorKey])
+        setShowPalette(true)
     }
-    function handleApplyGreetingColor() {
-        updateDraftTheme('greeting_color', selectedColor)
+
+    function handleApplyColor(){
+        updateDraftTheme(activeColorKey, selectedColor);
         setShowPalette(false);
     }
+    
+    function handleDismissColor(){
+        setShowPalette(false)
+    }
+
     function handleDailyTasksColor() {
         
     }
@@ -69,7 +77,7 @@ export default function HomeNavigator() {
                     style={[styles.fade, {top: IMAGE_HEIGHT - FADE_HEIGHT,height: FADE_HEIGHT}]}// fade само on bottom of the image
                 />
                 <View style={styles.greeting}>
-                    <TouchableOpacity onPress={handleGreetingColor} style={styles.editLine}>
+                    <TouchableOpacity onPress={openColorPalette('greeting_color')} style={styles.editLine}>
                         <Text style={{fontSize: 25}}>
                             Edit Greeting color
                         </Text>                            
@@ -86,7 +94,7 @@ export default function HomeNavigator() {
                     <View style={styles.favoriteCategories}>
                         <View style={styles.homeTaskHeader}>
                             <Heading>Edit Favorite Categories Color</Heading>
-                            <TouchableOpacity onPress={handleFavCategoryColor}>
+                            <TouchableOpacity onPress={openColorPalette('fav_category_color')}>
                                 <Heading>Edit</Heading>                             
                             </TouchableOpacity>
                         </View>
@@ -94,48 +102,48 @@ export default function HomeNavigator() {
                     <View style={styles.dayliTasks}>
                         <View style={styles.homeTaskHeader}>
                             <Heading>Edit Daily Tasks Color</Heading>
-                            <TouchableOpacity onPress={handleDailyTasksColor}>
+                            <TouchableOpacity onPress={openColorPalette('daily_tasks_color')}>
                                 <Heading>Edit</Heading>                             
                             </TouchableOpacity>
                         </View>
                     </View>
-                    <Modal
-                        visible={showPalette}
-                        transparent
-                        animationType="fade"
-                        onRequestClose={() => setShowPalette(false)}
-                    >
-                        <View style={styles.modalContainer}>
-                            <View style={styles.palette}>
-                                <ColorPicker 
-                                    value={selectedColor}
-                                    onCompleteJS={({ hex }) => setSelectedColor(hex)}
-                                    style={{ width: '100%', gap: 20}}
-                                >
-                                    <Preview />
-                                    <Panel1 style={{ height: 200}} />
-                                    <HueSlider />
-                                </ColorPicker>
-
-                                <TouchableOpacity onPress={{handleApplyGreetingColor}}>
-                                    <Text>Apply</Text>
-                                </TouchableOpacity>
-
-                                <TouchableOpacity onPress={() => setShowPalette(false)}>
-                                    <Text>Dismiss</Text>
-                                </TouchableOpacity>
-                            </View>
-                        </View>
-                    </Modal>
+                </View>
                 <View>
-
                     <TouchableOpacity style={styles.createButton} onPress={handleSaveTheme}>
                         <Text style={{fontSize: 22}}>
                             Save Theme
                         </Text>
                     </TouchableOpacity>
                 </View>
-                </View>
+                <Modal
+                    visible={showPalette}
+                    transparent
+                    animationType="fade"
+                    onRequestClose={handleDismissColor}
+                >
+                    <View style={styles.modalContainer}>
+                        <View style={styles.palette}>
+                            <ColorPicker 
+                                key={activeColorKey} // key ensure the picker resets when we switch between color settings
+                                value={selectedColor}
+                                onCompleteJS={({ hex }) => setSelectedColor(hex)}
+                                style={{ width: '100%', gap: 20}}
+                            >
+                                <Preview />
+                                <Panel1 style={{ height: 200}} />
+                                <HueSlider />
+                            </ColorPicker>
+
+                            <TouchableOpacity onPress={handleApplyColor}>
+                                <Text>Apply</Text>
+                            </TouchableOpacity>
+
+                            <TouchableOpacity onPress={handleDismissColor}>
+                                <Text>Dismiss</Text>
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+                </Modal>
             </View>
         </SafeAreaView>
     );
