@@ -11,15 +11,19 @@ export async function updateThemeService(db, theme) {
     await db.runAsync(
         `
         UPDATE app_settings
-        SET greeting = ?,
+        SET motivation_messege = ?,
             background_image = ?,
-            theme_color = ?
+            greeting_color = ?,
+            daily_tasks_color = ?,
+            fav_category_color = ?
         WHERE id = 1
         `,
         [
-            theme.greeting,
+            theme.motivation_messege,
             theme.background_image,
-            theme.theme_color
+            theme.greeting_color,
+            theme.daily_tasks_color,
+            theme.fav_category_color,
         ]
     );
 }
