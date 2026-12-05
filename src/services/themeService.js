@@ -11,7 +11,7 @@ export async function updateThemeService(db, theme) {
     await db.runAsync(
         `
         UPDATE app_settings
-        SET motivation_messege = ?,
+        SET motivation_message = ?,
             background_image = ?,
             greeting_color = ?,
             daily_tasks_color = ?,
@@ -19,7 +19,7 @@ export async function updateThemeService(db, theme) {
         WHERE id = 1
         `,
         [
-            theme.motivation_messege,
+            theme.motivation_message,
             theme.background_image,
             theme.greeting_color,
             theme.daily_tasks_color,

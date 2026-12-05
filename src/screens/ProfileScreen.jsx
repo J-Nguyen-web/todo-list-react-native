@@ -30,7 +30,7 @@ function Divider() {
                 <TouchableOpacity style={styles.actions} onPress={() => navigation.navigate("ThemeEditorScreen")}>
                     {/* <FontAwesome6 name="palette" size={25} color='black' /> */}
                     <View style={{flexDirection: 'row', gap: 16,}}>
-                        <Text>🎨</Text>
+                        <Text style={{fontSize: 20}}>🎨</Text>
                         <Text style={{fontSize: 18, fontWeight: 'bold'}}>Edit theme</Text>                        
                     </View>
 

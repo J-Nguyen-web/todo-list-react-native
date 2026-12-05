@@ -1,5 +1,5 @@
 import { LinearGradient } from "expo-linear-gradient";
-import { Dimensions, Modal, Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Dimensions, Modal, Image, StyleSheet, Text, TouchableOpacity, View, TextInput, Pressable } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { useTheme } from "../context/ThemeContext.js";
@@ -12,8 +12,10 @@ import { useState } from "react";
 
 export default function HomeNavigator() {
     
-    const { theme, updateDraftTheme } = useTheme();
+    const { theme, updateDraftTheme, draftTheme } = useTheme();
 
+    const [isEdit, setIsEdit] = useState(false);
+    const [message, setMessage] = useState(theme.motivation_message)
     const [showPalette, setShowPalette] = useState(false);
     const [activeColorKey, setActiveColorKey] = useState(null); // which setting will be edit   
     const [selectedColor, setSelectedColor] = useState('#000000');
@@ -26,6 +28,8 @@ export default function HomeNavigator() {
     const FADE_HEIGHT = 160; // fade starts 160 units before image ends
 
     const navigation = useNavigation();
+
+    console.log('draftTheme - ', theme)
 
     function openColorPalette(colorKey) {
         setActiveColorKey(colorKey)
@@ -42,6 +46,11 @@ export default function HomeNavigator() {
         setShowPalette(false)
     }
 
+    function handleMessageDraft(){
+        updateDraftTheme('motivation_message', message)
+        setIsEdit(false)
+    }
+
     function handleDailyTasksColor() {
         
     }
@@ -49,13 +58,11 @@ export default function HomeNavigator() {
         
     }
     function handleEditMessege() {
-        
+        setIsEdit(true)
     }
     function handleSaveTheme() {
         
     }
-
-    
 
     return (
         <SafeAreaView 
@@ -70,50 +77,69 @@ export default function HomeNavigator() {
                 />
 
                 <LinearGradient
-                    colors={[
-                        'rgba(245, 245, 245, 0)',
-                        "#ffffff"
-                    ]}
+                    colors={['rgba(245, 245, 245, 0)',"#ffffff"]}
                     style={[styles.fade, {top: IMAGE_HEIGHT - FADE_HEIGHT,height: FADE_HEIGHT}]}// fade само on bottom of the image
                 />
                 <View style={styles.greeting}>
-                    <TouchableOpacity onPress={openColorPalette('greeting_color')} style={styles.editLine}>
-                        <Text style={{fontSize: 25}}>
+                    <TouchableOpacity onPress={() => openColorPalette('greeting_color')} style={styles.editLine}>
+                        <Text style={{fontSize: 25, color: draftTheme.greeting_color}}>
                             Edit Greeting color
                         </Text>                            
                         <FontAwesome6 name="edit" size={22} color='' />
                     </TouchableOpacity>                     
-                    <TouchableOpacity onPress={handleEditMessege} style={styles.editLine}>
-                        <Text style={{fontSize: 15}}>
-                            Edit motivation messege
-                        </Text>                             
-                    <FontAwesome6 name="edit" size={22} color='' />
-                    </TouchableOpacity> 
+
+                    {isEdit ? (
+                        <View style={{flexDirection: 'row', gap: 6}}>
+                            <TextInput
+                                style={styles.textField}
+                                value = {message}
+                                onChangeText={setMessage}
+                                returnKeyType="done"
+                                onSubmitEditing={handleMessageDraft}
+                            />
+                            <Pressable style={styles.saveMessage} onPress={handleMessageDraft}>
+                                <Text style={styles.saveMessage}>Apply</Text>
+                            </Pressable>
+                        </View>
+                    ):(
+                        <View>
+                        <TouchableOpacity onPress={handleEditMessege} style={styles.editLine}>
+                            <Text style={{fontSize: 15}}>
+                                Edit message
+                            </Text>                             
+                        <FontAwesome6 name="edit" size={22} color='' />
+                        </TouchableOpacity>
+                         <Text style={{fontStyle: 'italic'}}>
+                            '{draftTheme.motivation_message}'
+                        </Text>                        
+                        </View>
+                    )}
+
                 </View>
                 <View style={styles.taskContainer}>
                     <View style={styles.favoriteCategories}>
                         <View style={styles.homeTaskHeader}>
-                            <Heading>Edit Favorite Categories Color</Heading>
-                            <TouchableOpacity onPress={openColorPalette('fav_category_color')}>
+                            <Heading style={{color : draftTheme.fav_category_color}}>Edit Favorite Categories Color</Heading>
+                            <TouchableOpacity onPress={() => openColorPalette('fav_category_color')}>
                                 <Heading>Edit</Heading>                             
                             </TouchableOpacity>
                         </View>
                     </View>
                     <View style={styles.dayliTasks}>
                         <View style={styles.homeTaskHeader}>
-                            <Heading>Edit Daily Tasks Color</Heading>
-                            <TouchableOpacity onPress={openColorPalette('daily_tasks_color')}>
+                            <Heading style={{color : draftTheme.daily_tasks_color}}>Edit Daily Tasks Color</Heading>
+                            <TouchableOpacity onPress={() => openColorPalette('daily_tasks_color')}>
                                 <Heading>Edit</Heading>                             
                             </TouchableOpacity>
                         </View>
                     </View>
-                </View>
-                <View>
-                    <TouchableOpacity style={styles.createButton} onPress={handleSaveTheme}>
-                        <Text style={{fontSize: 22}}>
-                            Save Theme
-                        </Text>
-                    </TouchableOpacity>
+                    <View>
+                        <TouchableOpacity style={styles.createButton} onPress={handleSaveTheme}>
+                            <Text style={{fontSize: 22}}>
+                                Save Theme
+                            </Text>
+                        </TouchableOpacity>
+                    </View>
                 </View>
                 <Modal
                     visible={showPalette}
@@ -240,5 +266,18 @@ const styles = StyleSheet.create({
         backgroundColor: '#fff',
         borderRadius: 20,
         gap: 20,
+    },
+
+    textField: {
+        borderWidth: 1,
+        borderColor: 'black',
+        padding: 3,
+    },
+
+    saveMessage:{
+        paddingHorizontal: 3,
+        paddingVertical: 1,
+        borderRadius: 8,
+        backgroundColor: globalColor.orange
     }
 })
