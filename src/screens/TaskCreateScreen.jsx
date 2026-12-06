@@ -174,7 +174,7 @@ export default function TaskCreateScreen() {
 
     return (
         <ScrollView contentContainerStyle={styles.container} 
-                    keyboardShouldPersistTaps = 'always'>
+                    keyboardShouldPersistTaps = 'handled'>
             <View>
                 <View style={styles.header}>
                     <TouchableOpacity onPress={handleCloseScreen}>
@@ -194,10 +194,14 @@ export default function TaskCreateScreen() {
                             multiline
                             textAlignVertical = 'top'
                             placeholder="Just do it..."
+                            maxLength={30}
                             style={styles.textInput}
                             value={title}
                             onChangeText={setTitle}
                         />                
+                        <Text>
+                            {title.length}/30
+                        </Text>
                     </View>
 
                     <View style={styles.partition}>
@@ -219,26 +223,21 @@ export default function TaskCreateScreen() {
                                 Add Sub-task
                             </Text>
                         </TouchableOpacity>
-                        {/* ScrollView will enlarge the screen so we dont need FlatList
-                        <FlatList 
-                            data={subtasks}
-                            keyExtractor={(item) => item.id}
-                            renderItem={({item, index}) =>(
-                                <TextInput
-                                    placeholder="describe your subtasks..."
-                                    value={item.title}
-                                    onChangeText={(text) => handleSubtaskChange(text, index)}
-                                />
-                            )}
-                        /> */}
+                        
+                            <View>
                         {subtasks.map((subtask, index) => (
+                            <View key={subtask.id}>
                             <TextInput 
                                 key={subtask.id}
                                 value={subtask.title}
                                 style={styles.textInput}
+                                maxLength={30}
                                 placeholder="describe your subtask..."
                                 onChangeText={(text) => handleSubtaskChange(text, index)}
                             />
+                                <Text> {title.length}/30 </Text>                            
+                            </View>
+
                         ))}
                     </View>
                     <View style={styles.partition}>

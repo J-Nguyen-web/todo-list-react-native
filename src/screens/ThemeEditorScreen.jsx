@@ -12,7 +12,7 @@ import { useState } from "react";
 
 export default function HomeNavigator() {
     
-    const { theme, updateDraftTheme, draftTheme } = useTheme();
+    const { theme, updateDraftTheme, draftTheme, saveTheme } = useTheme();
 
     const [isEdit, setIsEdit] = useState(false);
     const [message, setMessage] = useState(theme.motivation_message)
@@ -51,17 +51,11 @@ export default function HomeNavigator() {
         setIsEdit(false)
     }
 
-    function handleDailyTasksColor() {
-        
-    }
-    function handleFavCategoryColor() {
-        
-    }
     function handleEditMessege() {
         setIsEdit(true)
     }
     function handleSaveTheme() {
-        
+        saveTheme()
     }
 
     return (
@@ -90,13 +84,19 @@ export default function HomeNavigator() {
 
                     {isEdit ? (
                         <View style={{flexDirection: 'row', gap: 6}}>
+                        <View style={{flexDirection: 'column', gap: 6, alignItems: 'flex-end'}}>
                             <TextInput
                                 style={styles.textField}
                                 value = {message}
                                 onChangeText={setMessage}
+                                maxLength={60}
                                 returnKeyType="done"
                                 onSubmitEditing={handleMessageDraft}
                             />
+                            <Text>
+                                {message.length}/60
+                            </Text>
+                        </View>
                             <Pressable style={styles.saveMessage} onPress={handleMessageDraft}>
                                 <Text style={styles.saveMessage}>Apply</Text>
                             </Pressable>
@@ -275,6 +275,7 @@ const styles = StyleSheet.create({
     },
 
     saveMessage:{
+        height: 26,
         paddingHorizontal: 3,
         paddingVertical: 1,
         borderRadius: 8,
