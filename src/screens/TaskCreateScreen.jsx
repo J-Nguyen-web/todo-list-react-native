@@ -132,7 +132,6 @@ export default function TaskCreateScreen() {
             navigation.navigate('HomeNavigator');
         }
         
-   
     }
 
     function handleAddSubtasks(){
@@ -157,8 +156,16 @@ export default function TaskCreateScreen() {
         })
     }
 
+    function handleCloseSubtask(id){
+        setSubtasks(prev => prev.filter(subtask => subtask.id !== id))
+    }
+
     function handleNewCategory() {
-        setNewCategory('')
+        setNewCategory(' ')
+    }
+
+    function handleCloseNewCategory() {
+        setNewCategory(null)
     }
 
     function handleNewCategoryChange(text) {
@@ -224,18 +231,21 @@ export default function TaskCreateScreen() {
                             </Text>
                         </TouchableOpacity>
                         
-                            <View>
                         {subtasks.map((subtask, index) => (
                             <View key={subtask.id}>
-                            <TextInput 
-                                key={subtask.id}
-                                value={subtask.title}
-                                style={styles.textInput}
-                                maxLength={30}
-                                placeholder="describe your subtask..."
-                                onChangeText={(text) => handleSubtaskChange(text, index)}
-                            />
-                                <Text> {title.length}/30 </Text>                            
+                                <View style={styles.subtaskInputContainer}>
+                                    <TextInput
+                                        value={subtask.title}
+                                        style={styles.subtaskTextInput}
+                                        maxLength={30}
+                                        placeholder="describe your subtask..."
+                                        onChangeText={(text) => handleSubtaskChange(text, index)}
+                                    />
+                                    <TouchableOpacity onPress={()=> handleCloseSubtask(subtask.id)}>
+                                        <AntDesign name='close' size={18} color='gray' />
+                                    </TouchableOpacity>
+                                </View>
+                                <Text> {subtask.title.length}/30 </Text>                            
                             </View>
 
                         ))}
@@ -274,14 +284,20 @@ export default function TaskCreateScreen() {
                             </TouchableOpacity>
                         )}
                         {newCategory !== null &&(
-                            <TextInput 
-                                style={styles.textInput}
-                                placeholder="New category name..."
-                                key={newCategory.id}
-                                value={newCategory}
-                                onChangeText={(text) => handleNewCategoryChange(text)}
-                                // onChangeText={handleNewCategoryChange} // it the same just short version
-                            />
+                            <View style={styles.subtaskInputContainer}>
+
+                                <TextInput 
+                                    style={styles.subtaskTextInput}
+                                    placeholder="New category name..."
+                                    key={newCategory.id}
+                                    value={newCategory}
+                                    onChangeText={(text) => handleNewCategoryChange(text)}
+                                    // onChangeText={handleNewCategoryChange} // it the same just short version
+                                />
+                                <TouchableOpacity onPress={handleCloseNewCategory}>
+                                    <AntDesign name='close' size={18} color='gray' />
+                                </TouchableOpacity>
+                            </View>                            
                         )}
                     </View>
                     {/* todo determinated the platform and use forAndroid pick */}
@@ -328,11 +344,6 @@ export default function TaskCreateScreen() {
                     </View>
                 </View>
             </View>            
-                {/* <TouchableOpacity style={styles.saveButton}>
-                    <Text style={{fontSize: 20, color: '#fff'}}>
-                        Save Task
-                    </Text>
-                </TouchableOpacity> */}
                 <View>
                     <TouchableOpacity style={styles.createButton} onPress={handleCreateTask}>
                         <Text style={{fontSize: 22}}>
@@ -380,6 +391,20 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderRadius: 8,
         padding:6,
+    },
+
+    subtaskTextInput: {
+        flex: 1,
+        paddingVertical: 9,
+    },
+
+    subtaskInputContainer:{
+        flexDirection: 'row',
+        alignItems: 'center',
+        borderWidth:1,
+        borderColor: '#ccc',
+        borderRadius: 9,
+        paddingHorizontal: 9,
     },
 
     dropdown: {

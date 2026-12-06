@@ -89,8 +89,9 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'flex-start',
         textAlign: 'center',
-        width: '70%',
-        gap: '3%',
+        gap: 8,
+        flex: 1,
+        minWidth: 0,
     },
 
     icon: {
@@ -100,14 +101,14 @@ const styles = StyleSheet.create({
 
     titleContainer: {
         flex:1,
-        marginRight: '3%',
+        minWidth: 0,
     },
     rightPart: {
-        width: '30%',
         flexDirection: 'row',
         justifyContent: 'flex-end',
         alignItems: 'center',
         alignSelf: 'flex-start',
-        gap: '3%',
+        gap: 8,
+        marginLeft: 8,
     }
 })
