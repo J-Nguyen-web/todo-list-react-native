@@ -56,7 +56,7 @@ export default function CardTask({task, categories}) {
         </View>
     );
 }
-
+// todo subtask view
 const styles = StyleSheet.create({
     cardContainer: {
         flex:1,

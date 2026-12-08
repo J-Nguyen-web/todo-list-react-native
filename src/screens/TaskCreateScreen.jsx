@@ -40,6 +40,7 @@ export default function TaskCreateScreen() {
     }));
 
     useEffect(() => {
+
         if(!isEdit) return;
         const foundTask = tasks.find(task => task.id === taskId)
         setTask(foundTask)
@@ -51,7 +52,18 @@ export default function TaskCreateScreen() {
         setCategory(foundTask.categoryId)
     },[tasks, taskId])
 
-    async function handleCreateTask(){
+    useEffect(() => {
+        const unsubscribe = navigation.addListener('tabPress', () => { // activates on tapping,
+                navigation.setParams( {taskId: undefined}); //clearing the taskId
+                // taskId се запазва в setParams, за това трябва explicitly да се изчисти
+                setTitle('') // clean fields
+                setDescription('')
+                setCategory([])     
+                });
+            return unsubscribe;  
+    },[navigation]) // rerender when navigation change
+
+    async function handleTask(){
         try {
             if(isEdit) {
                 await updateTask({
@@ -60,7 +72,7 @@ export default function TaskCreateScreen() {
                     description,
                     categoryId: category,
                 }, taskId)
-                navigation.navigate("AllTasks");
+                navigation.goBack();
             } else {
             const now = new Date().toISOString();
             let categoryId = category;
@@ -115,23 +127,22 @@ export default function TaskCreateScreen() {
         }
     }
 
-    function handleCloseScreen() {
-        if(isEdit) {
-            navigation.setParams( {taskId: undefined})
-            // taskId се запазва в setParams, за това трябва explicitly да се изчисти
-            setTitle('')
-            setDescription('')
-            setCategory([])            
-            navigation.goBack()
-            return;
-        }
+        function handleCloseScreen() {
+            if(isEdit) {
+                navigation.setParams( {taskId: undefined})
+                // taskId се запазва в setParams, за това трябва explicitly да се изчисти
+                setTitle('')
+                setDescription('')
+                setCategory([])            
+                navigation.goBack()
+                return;
+            }
         
         if(navigation.canGoBack()) { // that check the backBehavior='history' in the Tab.Navigator
             navigation.goBack();
         } else {
             navigation.navigate('HomeNavigator');
         }
-        
     }
 
     function handleAddSubtasks(){
@@ -171,13 +182,12 @@ export default function TaskCreateScreen() {
     function handleNewCategoryChange(text) {
         setNewCategory(text)
         
-        if (text.trim() === '') { // .trim() prevents ("     ") to be valid
+        if (text.trim() === '') { // .trim() prevents whitespace ("     ") to be valid
             setCategoryError('Category title must contain at least one character')
         } else {
             setCategoryError("");
         }
     }
-
 
     return (
         <ScrollView contentContainerStyle={styles.container} 
@@ -188,7 +198,7 @@ export default function TaskCreateScreen() {
                         <AntDesign name="close" size={25} color='black' />
                     </TouchableOpacity>
                     <Text style={styles.title}>{isEdit ? "Edit Task" : "Create Task"}</Text>
-                    <TouchableOpacity onPress={handleCreateTask}>
+                    <TouchableOpacity onPress={handleTask}>
                         <Text style={styles.save}>
                             Save
                         </Text>
@@ -211,7 +221,7 @@ export default function TaskCreateScreen() {
                         </Text>
                     </View>
 
-                    <View style={styles.partition}>
+                    {/* <View style={styles.partition}>
                         <Text style={styles.subTitle}>Description</Text>
                         <TextInput
                             multiline
@@ -221,7 +231,7 @@ export default function TaskCreateScreen() {
                             value={description}
                             onChangeText={setDescription}                            
                         />                
-                    </View>                
+                    </View>                 */}
                     <View style={styles.partition}>
                         <Text style={styles.subTitle}>Sub-tasks</Text>
                         <TouchableOpacity style={styles.createNewElement} onPress={handleAddSubtasks}>
@@ -345,7 +355,7 @@ export default function TaskCreateScreen() {
                 </View>
             </View>            
                 <View>
-                    <TouchableOpacity style={styles.createButton} onPress={handleCreateTask}>
+                    <TouchableOpacity style={styles.createButton} onPress={handleTask}>
                         <Text style={{fontSize: 22}}>
                             {isEdit ? "Save changes" : "Create task"}
                         </Text>

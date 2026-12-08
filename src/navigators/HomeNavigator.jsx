@@ -275,14 +275,13 @@ export default function HomeNavigator() {
                             <TouchableOpacity onPress={() => navigation.navigate("ProfileNavigator", {screen: "MyCategories"})}>
                                 <Heading>Edit</Heading>                             
                             </TouchableOpacity>
-                        
                         </View>
                             <FlatList
                                 ref={favListRef}
                                 data={favCategories}
                                 renderItem={({item}) => (
                                     <Pressable onPress={()=>{ handleCategoryTasks(item)}}>
-                                        <CardCategory category={item} variant="favorite"/>
+                                        <CardCategory category={item} variant="allTasksCategories"/>
                                     </Pressable>
                                 )}
                                 keyExtractor={(item) => item.id.toString()}
@@ -460,7 +459,7 @@ const styles = StyleSheet.create({
     favoriteCategories: {
         backgroundColor: '#fff',
         width: '100%',
-        height: '30%',
+        // height: '30%',
     },
 
     favCardContainer: {

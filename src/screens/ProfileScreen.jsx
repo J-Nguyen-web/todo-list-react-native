@@ -10,7 +10,7 @@ const navigation = useNavigation();
 function Divider() {
     return <View style={styles.divider} />
 }
-
+// todo - weekly monthly analyze for completed tasks
     return (
         <View style={styles.container}>
             <View style={styles.header}>
