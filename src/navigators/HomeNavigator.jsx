@@ -17,8 +17,6 @@ import Animated, {useAnimatedStyle, useSharedValue, withTiming} from "react-nati
 import CardTask from "../components/CardTask.jsx";
 import { useTheme } from "../context/ThemeContext.js";
 
-
-const greeting = 'Good Morning' // todo changable depending on the hours of the day
 const username = 'Nguyen' // todo changable depending on the user.username
 const message = 'Be productive' // todo different message depending from the time
 
