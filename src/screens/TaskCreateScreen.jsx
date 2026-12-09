@@ -58,7 +58,8 @@ export default function TaskCreateScreen() {
                 // taskId се запазва в setParams, за това трябва explicitly да се изчисти
                 setTitle('') // clean fields
                 setDescription('')
-                setCategory([])     
+                setCategory([])
+                setSubtasks([]);
                 });
             return unsubscribe;  
     },[navigation]) // rerender when navigation change

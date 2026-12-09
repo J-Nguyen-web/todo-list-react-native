@@ -35,6 +35,23 @@ export async function createTaskService(db, task) {
         now
     );
     
+    const taskId = result.lastInsertRowId
+    for( const subtask of task.subtasks || []){
+        await db.runAsync(
+            `INSERT INTO subtasks (
+            task_id,
+            title,
+            completed,
+            created_at
+            )
+            VALUES(?,?,?,?)
+            `,
+            taskId,
+            subtask.title,
+            0,
+            now
+        );
+    }
     return result.lastInsertRowId;
 }
 
@@ -62,6 +79,7 @@ export async function getTasksService(db) {
                 title: task.title,
                 description: task.description,
                 categoryId: task.category_id,
+                subtasks: task.subtasks,
                 
                 completed: task.completed,
                 
@@ -103,6 +121,25 @@ export async function updateTaskService(db, task, id) {
         new Date().toISOString(),
         id        
     )
+
+    for (const subtask of task.subtasks || null){
+     await db.runAsync(
+            `
+            UPDATE subtask
+            SET
+                title,
+                completed,
+                updated_at,
+            WHERE id = ?
+            `,
+            subtask.title,
+            subtask.completed,
+            new Date().toISOString(),
+            id
+            
+    )       
+    }
+
 }
 
 export async function deleteTask(db, id) {

@@ -6,11 +6,11 @@ import { useState } from "react";
 
 export default function CardTask({task, categories}) {
     if (!task || !categories) return null
-    console.log(task)
     const [showSubtask, setShowSubtask] = useState(false);
     const { updateTask } = useTasks();
     const navigation = useNavigation();
 
+    console.log(task)
     const category = categories.find( item => Number(item.id) === Number(task.categoryId) )
 
     async function handleOnComplete() {
@@ -50,22 +50,26 @@ export default function CardTask({task, categories}) {
 
             </View>
             <View style={styles.rightPart}>
-                <Text>time</Text>
-                {!showSubtask && (
-                <TouchableOpacity onPress={() => setShowSubtask(prev => !prev)}>
-                    <Entypo name="chevron-small-right" size={25} color='gray' />
-                </TouchableOpacity>                    
-                )}
+                {task.subtasks.length > 0 && (
+                    <>
+                        <Text>tasks</Text>
+                        {!showSubtask && (
+                        <TouchableOpacity onPress={() => setShowSubtask(prev => !prev)}>
+                            <Entypo name="chevron-small-down" size={25} color='gray' />
+                        </TouchableOpacity>                    
+                        )}
 
-                {showSubtask && (subtask => 
-                    <Text>Substask</Text>
-                )} 
-                <View>
-                    <TouchableOpacity onPress={() => setShowSubtask(prev => !prev)}>
-                        <Entypo name="chevron-small-down" size={25} color='gray' />
-                    </TouchableOpacity>                    
-                </View>
-                <MaterialIcons name="drag-indicator" size={25} color='gray' />
+                        {showSubtask && (subtask => 
+                            <Text>Substask</Text>
+                        )} 
+                        <View>
+                            <TouchableOpacity onPress={() => setShowSubtask(prev => !prev)}>
+                                <Entypo name="chevron-small-right" size={25} color='gray' />
+                            </TouchableOpacity>                    
+                        </View>
+                        <MaterialIcons name="drag-indicator" size={25} color='gray' />                    
+                    </>
+                )}
             </View>
         </View>
     );
