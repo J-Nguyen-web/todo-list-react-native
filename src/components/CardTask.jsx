@@ -3,6 +3,7 @@ import { StyleSheet, View, Text, Pressable, TouchableOpacity } from "react-nativ
 import { useNavigation } from "@react-navigation/native";
 import { useTasks } from "../context/TaskContext.js";
 import { useState } from "react";
+import SubtaskCard from "./SubtaskCard.jsx";
 
 export default function CardTask({task, categories}) {
     if (!task || !categories) return null
@@ -27,50 +28,59 @@ export default function CardTask({task, categories}) {
 
     return (    
         <View style={[styles.cardContainer, { borderLeftColor: category?.color}]}>
+            <View style={styles.mainTask}>
+                <View style={styles.leftPart}>
+                    <Pressable onPress={handleOnComplete}>
+                        <Ionicons
+                            name={task.completed ? "checkmark-circle" : "ellipse-outline"}
+                            size={28}
+                            color={task.completed ? "#50a353" : "#999"}
+                        />
+                    </Pressable>
 
-            <View style={styles.leftPart}>
-                <Pressable onPress={handleOnComplete}>
-                    <Ionicons
-                        name={task.completed ? "checkmark-circle" : "ellipse-outline"}
-                        size={28}
-                        color={task.completed ? "#50a353" : "#999"}
-                    />
-                </Pressable>
+                    <Pressable style={styles.leftPart} onPress={navigateToEditTask}>
+                        <View style={styles.icon}>
+                            <Text style={{fontSize:32}}>{category?.icon}</Text>
+                        </View>
 
-                <Pressable style={styles.leftPart} onPress={navigateToEditTask}>
-                    <View style={styles.icon}>
-                        <Text style={{fontSize:32}}>{category?.icon}</Text>
-                    </View>
+                        <View style={styles.titleContainer}>
+                            <Text style={{flexWrap: 'wrap'}}>{task.title}</Text>
+                            <Text style={{ color: category?.color}}>{category?.name}</Text>
+                        </View>
+                    </Pressable>
 
-                    <View style={styles.titleContainer}>
-                        <Text style={{flexWrap: 'wrap'}}>{task.title}</Text>
-                        <Text style={{ color: category?.color}}>{category?.name}</Text>
-                    </View>
-                </Pressable>
-
-            </View>
-            <View style={styles.rightPart}>
-                {task.subtasks.length > 0 && (
-                    <>
-                        <Text>tasks</Text>
-                        {!showSubtask && (
-                        <TouchableOpacity onPress={() => setShowSubtask(prev => !prev)}>
-                            <Entypo name="chevron-small-down" size={25} color='gray' />
-                        </TouchableOpacity>                    
-                        )}
-
-                        {showSubtask && (subtask => 
-                            <Text>Substask</Text>
-                        )} 
-                        <View>
+                </View>
+                <View style={styles.rightPart}>
+                    {task.subtasks.length > 0 && (
+                        <>
+                            <Text>tasks</Text>
+                            {!showSubtask && (
                             <TouchableOpacity onPress={() => setShowSubtask(prev => !prev)}>
                                 <Entypo name="chevron-small-right" size={25} color='gray' />
                             </TouchableOpacity>                    
-                        </View>
-                        <MaterialIcons name="drag-indicator" size={25} color='gray' />                    
-                    </>
-                )}
+                            )}
+
+                            {showSubtask && (
+                            <View>
+                                <TouchableOpacity onPress={() => setShowSubtask(prev => !prev)}>
+                                    <Entypo name="chevron-small-down" size={25} color='gray' />
+                                </TouchableOpacity>
+                            </View>                           
+                            )}
+                        </>
+                    )}
+                    <MaterialIcons name="drag-indicator" size={25} color='gray' />            
+                </View>
             </View>
+            <View style={styles.subtasks}>
+                    {task.subtasks.map(subtask =>(
+                        <SubtaskCard 
+                            key={subtask.id}
+                            subtasks={subtask}
+                        />
+                    ))}    
+            </View>
+
         </View>
     );
 }
@@ -78,7 +88,7 @@ export default function CardTask({task, categories}) {
 const styles = StyleSheet.create({
     cardContainer: {
         flex:1,
-        flexDirection: 'row',
+        flexDirection: 'column',
         justifyContent: 'space-between',
         alignItems: 'center',
         backgroundColor: '#fff',
@@ -101,6 +111,19 @@ const styles = StyleSheet.create({
 
         // android (combines all above)
         elevation: 3
+    },
+    mainTask: {
+        flex:1,
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        backgroundColor: '#fff',
+    },
+
+    subtasks: {
+        width: '100%',
+        marginTop: 10,
+        gap: 6,
     },
 
     leftPart: {
