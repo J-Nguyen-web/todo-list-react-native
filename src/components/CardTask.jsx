@@ -72,14 +72,16 @@ export default function CardTask({task, categories}) {
                     <MaterialIcons name="drag-indicator" size={25} color='gray' />            
                 </View>
             </View>
-            <View style={styles.subtasks}>
+            {showSubtask && (
+                <View style={styles.subtasks}>
                     {task.subtasks.map(subtask =>(
                         <SubtaskCard 
                             key={subtask.id}
-                            subtasks={subtask}
+                            subtask={subtask}
                         />
-                    ))}    
-            </View>
+                    ))}                  
+                </View>
+            )}
 
         </View>
     );

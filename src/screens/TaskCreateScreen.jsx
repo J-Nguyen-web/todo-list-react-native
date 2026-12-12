@@ -44,6 +44,7 @@ export default function TaskCreateScreen() {
         if(!isEdit) return;
         const foundTask = tasks.find(task => task.id === taskId)
         setTask(foundTask)
+        setSubtasks(foundTask.subtasks)
         // setTask(foundTask); // thats asyncroniously update and wont show immidietly
         if(!foundTask) return;
 

@@ -37,18 +37,20 @@ export async function createTaskService(db, task) {
     
     const taskId = result.lastInsertRowId
     for( const subtask of task.subtasks || []){
+        console.log("SUBTASKS TO CREATE:", task.subtasks);
         await db.runAsync(
             `INSERT INTO subtasks (
-            task_id,
-            title,
-            completed,
-            created_at
+                task_id,
+                title,
+                completed,
+                created_at,
+                updated_at
             )
-            VALUES(?,?,?,?)
-            `,
+            VALUES(?,?,?,?,?)`,
             taskId,
             subtask.title,
             0,
+            now,
             now
         );
     }
@@ -79,7 +81,7 @@ export async function getTasksService(db) {
                 title: task.title,
                 description: task.description,
                 categoryId: task.category_id,
-                subtasks: task.subtasks,
+                subtasks,
                 
                 completed: task.completed,
                 
@@ -112,7 +114,6 @@ export async function updateTaskService(db, task, id) {
             category_id = ?,
             completed = ?,
             updated_at = ?
-
         WHERE id = ?`,
         task.title,
         task.description,
@@ -122,20 +123,18 @@ export async function updateTaskService(db, task, id) {
         id        
     )
 
-    for (const subtask of task.subtasks || null){
+    for (const subtask of task.subtasks || []){
      await db.runAsync(
-            `
-            UPDATE subtask
+            `UPDATE subtasks
             SET
-                title,
-                completed,
-                updated_at,
-            WHERE id = ?
-            `,
+                title = ?,
+                completed = ?,
+                updated_at = ?
+            WHERE id = ?`,
             subtask.title,
             subtask.completed,
             new Date().toISOString(),
-            id
+            subtask.id
             
     )       
     }
