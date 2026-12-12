@@ -124,7 +124,7 @@ export async function updateTaskService(db, task, id) {
     )
 
     for (const subtask of task.subtasks || []){
-     await db.runAsync(
+        await db.runAsync(
             `UPDATE subtasks
             SET
                 title = ?,
@@ -135,10 +135,8 @@ export async function updateTaskService(db, task, id) {
             subtask.completed,
             new Date().toISOString(),
             subtask.id
-            
-    )       
+        )       
     }
-
 }
 
 export async function deleteTask(db, id) {

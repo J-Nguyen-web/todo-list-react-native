@@ -40,7 +40,7 @@ export default function CardTask({task, categories}) {
 
                     <Pressable style={styles.leftPart} onPress={navigateToEditTask}>
                         <View style={styles.icon}>
-                            <Text style={{fontSize:32}}>{category?.icon}</Text>
+                            <Text style={{fontSize:22}}>{category?.icon}</Text>
                         </View>
 
                         <View style={styles.titleContainer}>
@@ -138,14 +138,15 @@ const styles = StyleSheet.create({
     },
 
     icon: {
-        width: 35,
-        height: 35
+        width: 25,
+        height: 25
     },
 
     titleContainer: {
         flex:1,
         minWidth: 0,
     },
+    
     rightPart: {
         flexDirection: 'row',
         justifyContent: 'flex-end',

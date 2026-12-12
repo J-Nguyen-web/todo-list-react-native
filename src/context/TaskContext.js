@@ -1,6 +1,7 @@
 import { useSQLiteContext } from "expo-sqlite";
 import { createContext, useContext, useEffect, useState } from "react";
 import { createTaskService, deleteTask, getTasksService, updateTaskService } from "../services/taskServices.js";
+import { updateSubtaskService } from "../services/subtaskService.js";
 
 const TaskContext = createContext();
 
@@ -25,6 +26,15 @@ export function TaskProvider({ children }) {
     async function updateTask(task, id) {
         await updateTaskService(db, task, id)
         await loadTasks();
+    }
+
+    async function updateSubtask(updatedSubtask, id) {
+        await updateSubtaskService(db, updatedSubtask, id);
+
+        setTasks(prevTasks => prevTasks.map(task => ({
+            ...task,
+            subtasks: task.subtasks.map(subtask => subtask.id === id ? updatedSubtask : subtask)
+        })))
     }
 
     const tasksReorder = (taskId, indexNew) => {
@@ -52,7 +62,7 @@ export function TaskProvider({ children }) {
     }
 
     return (
-        <TaskContext.Provider  value = {{tasks, createTask, updateTask, tasksReorder, removeTask}}>
+        <TaskContext.Provider  value = {{tasks, createTask, updateTask, updateSubtask, tasksReorder, removeTask}}>
             { children }
         </TaskContext.Provider>
     )

@@ -73,6 +73,7 @@ export default function TaskCreateScreen() {
                     title,
                     description,
                     categoryId: category,
+                    subtasks: subtasks,
                 }, taskId)
                 navigation.goBack();
             } else {

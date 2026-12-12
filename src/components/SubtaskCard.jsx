@@ -1,18 +1,24 @@
 import { Ionicons } from "@expo/vector-icons";
 import { View, Text, Pressable, StyleSheet } from "react-native";
+import { useTasks } from "../context/TaskContext.js";
 
 export default function SubtaskCard({subtask}) {
+
+    const { updateSubtask } = useTasks();
 
     function Divider() {
         return <View style={styles.divider} />
     }
 
     async function handleOnComplete() {
-        // const updatedSubtask = {
-        //     ...subtask,
-        //     completed: subtask.completed === 0 ? 1 : 0
-        // }
-        // await updatedSubtask(updatedSubtask, task.id)
+        console.log('subtask', subtask)
+        const updatedSubtask = {
+            ...subtask,
+            completed: subtask.completed === 0 ? 1 : 0
+        }
+
+        console.log('UPDATED SUBTASK', updatedSubtask)
+        await updateSubtask(updatedSubtask, subtask.id)
     }
 
     return (
