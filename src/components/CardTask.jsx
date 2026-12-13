@@ -4,6 +4,7 @@ import { useNavigation } from "@react-navigation/native";
 import { useTasks } from "../context/TaskContext.js";
 import { useState } from "react";
 import SubtaskCard from "./SubtaskCard.jsx";
+import * as Progress from 'react-native-progress';
 
 export default function CardTask({task, categories}) {
     if (!task || !categories) return null
@@ -27,7 +28,7 @@ export default function CardTask({task, categories}) {
     }
 
     return (    
-        <View style={[styles.cardContainer, { borderLeftColor: category?.color}]}>
+        <View style={[styles.cardContainer, { borderLeftColor: category?.color }]}>
             <View style={styles.mainTask}>
                 <View style={styles.leftPart}>
                     <Pressable onPress={handleOnComplete}>
@@ -53,9 +54,19 @@ export default function CardTask({task, categories}) {
                 <View style={styles.rightPart}>
                     {task.subtasks.length > 0 && (
                         <>
-                            <Text>tasks</Text>
+
                             {!showSubtask && (
-                            <TouchableOpacity onPress={() => setShowSubtask(prev => !prev)}>
+                            <TouchableOpacity onPress={() => setShowSubtask(prev => !prev)} style={{flexDirection: 'row'}}>
+                                <Progress.Circle 
+                                    size={33}
+                                    progress={0.75}
+                                    // formatText={()=>{}}
+                                    showsText={true}
+                                    textStyle={{fontSize: 10}}
+                                    thickness={3}
+                                    color={category?.color}
+                                    unfilledColor="#dedede"
+                                />
                                 <Entypo name="chevron-small-right" size={25} color='gray' />
                             </TouchableOpacity>                    
                             )}
@@ -74,6 +85,18 @@ export default function CardTask({task, categories}) {
             </View>
             {showSubtask && (
                 <View style={styles.subtasks}>
+                    <Progress.Bar 
+                        size={33}
+                        progress={0.75}
+                        // formatText={()=>{}}
+                        showsText={true}
+                        textStyle={{fontSize: 10}}
+                        style={{width: 300}}
+                        thickness={3}
+                        color={category?.color}
+                        unfilledColor="#dedede"
+                    />                        
+                    
                     {task.subtasks.map(subtask =>(
                         <SubtaskCard 
                             key={subtask.id}
