@@ -12,10 +12,14 @@ export default function CardTask({task, categories}) {
     const { updateTask } = useTasks();
     const navigation = useNavigation();
 
-    console.log(task)
+    // console.log(task)
     const category = categories.find( item => Number(item.id) === Number(task.categoryId) )
     const completedTaskCount = task.subtasks.filter(subtask => subtask.completed === 1).length
-    const progress = (completedTaskCount / task.subtasks.length).toFixed(2)
+    const progress = task.subtasks.length > 0 
+        ? completedTaskCount / task.subtasks.length
+        : 0;
+    console.log('progress - ',progress)
+    console.log(completedTaskCount)
 
 
     async function handleOnComplete() {
@@ -24,18 +28,8 @@ export default function CardTask({task, categories}) {
         const updatedTask = {
             ...task,
             completed: nextCompleted,
-            subtasks: task.subtasks.map(subtask => ({...subtask, nextCompleted}))
+            subtasks: task.subtasks.map(subtask => ({...subtask, completed: nextCompleted}))
         }
-        await updateTask(updatedTask, task.id)
-    }
-
-    async function hadnleSubtaskUpdate(updatedSubtasks) {
-        const allCompleted = updatedSubtasks.length > 0 && updatedSubtasks.every(subtask => subtask.completed === 1)
-        const updatedTask = {
-            ...task,
-            completed: allCompleted ? 0 : 1,
-            subtasks: updatedSubtasks
-        };
         await updateTask(updatedTask, task.id)
     }
     
@@ -74,6 +68,7 @@ export default function CardTask({task, categories}) {
                             <TouchableOpacity onPress={() => setShowSubtask(prev => !prev)} style={{flexDirection: 'row'}}>
                                 <Progress.Circle 
                                     size={33}
+                                    animated={false}
                                     progress={progress}
                                     formatText={(progress)=> `${Math.round(progress*100)}%`}
                                     showsText={true}

@@ -11,7 +11,6 @@ export default function SubtaskCard({subtask}) {
     }
 
     async function handleOnComplete() {
-        console.log('subtask', subtask)
         const updatedSubtask = {
             ...subtask,
             completed: subtask.completed === 0 ? 1 : 0

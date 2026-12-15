@@ -1,6 +1,6 @@
 import { useSQLiteContext } from "expo-sqlite";
 import { createContext, useContext, useEffect, useState } from "react";
-import { createTaskService, deleteTask, getTasksService, updateTaskService } from "../services/taskServices.js";
+import { createTaskService, deleteTask, getTasksService, updateTaskComletionService, updateTaskService } from "../services/taskServices.js";
 import { updateSubtaskService } from "../services/subtaskService.js";
 
 const TaskContext = createContext();
@@ -34,26 +34,26 @@ export function TaskProvider({ children }) {
 
             if (!parentTask) return;
 
-            const updatedSubtasks = parentTask.subtasks.map(subtask =>
+            const updatedParentSubtasks = parentTask.subtasks.map(subtask =>
                 subtask.id === id ? updatedSubtask : subtask
             );
             
-            const allCompleted = updatedSubtask.length > 0 &&
-            updatedSubtasks.every(subtask => subtask.completed === 1);
+            const allCompleted = updatedParentSubtasks.length > 0 &&
+            updatedParentSubtasks.every(subtask => subtask.completed === 1);
 
             const parentCompleted = allCompleted ? 1 : 0;
 
         await updateSubtaskService(db, updatedSubtask, id);
 
         if( parentTask.completed !== parentCompleted){
-            await updateTaskComletionService(db,parentCompleted, parentTask.id);
+            await updateTaskComletionService(db, parentCompleted, parentTask.id);
         }
         setTasks(prevTasks => prevTasks.map(task => 
             task.id === parentTask.id
                 ? {
             ...task,
             completed: parentCompleted,
-            subtasks: updatedSubtasks,
+            subtasks: updatedParentSubtasks,
         }
         : task
         ));

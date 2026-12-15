@@ -142,8 +142,8 @@ export async function updateTaskService(db, task, id) {
 export async function updateTaskComletionService(db, completed, id) {
     await db.runAsync(
         `UPDATE tasks
-        set comlpeted =?
-        WHERE id =?`,
+        set completed = ?
+        WHERE id = ?`,
         completed,
         id
     )
