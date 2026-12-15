@@ -29,12 +29,34 @@ export function TaskProvider({ children }) {
     }
 
     async function updateSubtask(updatedSubtask, id) {
+        const parentTask = tasks.find(task => 
+            task.subtasks.some(subtask => subtask.id === id))
+
+            if (!parentTask) return;
+
+            const updatedSubtasks = parentTask.subtasks.map(subtask =>
+                subtask.id === id ? updatedSubtask : subtask
+            );
+            
+            const allCompleted = updatedSubtask.length > 0 &&
+            updatedSubtasks.every(subtask => subtask.completed === 1);
+
+            const parentCompleted = allCompleted ? 1 : 0;
+
         await updateSubtaskService(db, updatedSubtask, id);
 
-        setTasks(prevTasks => prevTasks.map(task => ({
+        if( parentTask.completed !== parentCompleted){
+            await updateTaskComletionService(db,parentCompleted, parentTask.id);
+        }
+        setTasks(prevTasks => prevTasks.map(task => 
+            task.id === parentTask.id
+                ? {
             ...task,
-            subtasks: task.subtasks.map(subtask => subtask.id === id ? updatedSubtask : subtask)
-        })))
+            completed: parentCompleted,
+            subtasks: updatedSubtasks,
+        }
+        : task
+        ));
     }
 
     const tasksReorder = (taskId, indexNew) => {

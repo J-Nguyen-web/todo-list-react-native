@@ -14,12 +14,28 @@ export default function CardTask({task, categories}) {
 
     console.log(task)
     const category = categories.find( item => Number(item.id) === Number(task.categoryId) )
+    const completedTaskCount = task.subtasks.filter(subtask => subtask.completed === 1).length
+    const progress = (completedTaskCount / task.subtasks.length).toFixed(2)
+
 
     async function handleOnComplete() {
+        const nextCompleted = task.completed === 0 ? 1: 0;
+
         const updatedTask = {
             ...task,
-            completed: task.completed === 0 ? 1 : 0
+            completed: nextCompleted,
+            subtasks: task.subtasks.map(subtask => ({...subtask, nextCompleted}))
         }
+        await updateTask(updatedTask, task.id)
+    }
+
+    async function hadnleSubtaskUpdate(updatedSubtasks) {
+        const allCompleted = updatedSubtasks.length > 0 && updatedSubtasks.every(subtask => subtask.completed === 1)
+        const updatedTask = {
+            ...task,
+            completed: allCompleted ? 0 : 1,
+            subtasks: updatedSubtasks
+        };
         await updateTask(updatedTask, task.id)
     }
     
@@ -54,13 +70,12 @@ export default function CardTask({task, categories}) {
                 <View style={styles.rightPart}>
                     {task.subtasks.length > 0 && (
                         <>
-
                             {!showSubtask && (
                             <TouchableOpacity onPress={() => setShowSubtask(prev => !prev)} style={{flexDirection: 'row'}}>
                                 <Progress.Circle 
                                     size={33}
-                                    progress={0.75}
-                                    // formatText={()=>{}}
+                                    progress={progress}
+                                    formatText={(progress)=> `${Math.round(progress*100)}%`}
                                     showsText={true}
                                     textStyle={{fontSize: 10}}
                                     thickness={3}
@@ -87,15 +102,28 @@ export default function CardTask({task, categories}) {
                 <View style={styles.subtasks}>
                     <Progress.Bar 
                         size={33}
-                        progress={0.75}
-                        // formatText={()=>{}}
+                        progress={progress}
+                        width={300}
+                        height={9}
+                        formatText={(progress)=> `${Math.round(progress*100)}%`}
                         showsText={true}
                         textStyle={{fontSize: 10}}
-                        style={{width: 300}}
-                        thickness={3}
+                        style={{width: 300, marginLeft: 20}}
+                        thickness={8}
                         color={category?.color}
                         unfilledColor="#dedede"
-                    />                        
+                        // borderWidth={0}
+                    />
+                    
+                    <Text style={{
+                            // position: 'absolute',
+                            alignSelf: 'center',
+                            fontSize: 9,
+                            fontWeight: 'bold',
+                            color: '#000'
+                    }}>
+                        {`${Math.round(progress*100)}%`}
+                    </Text>
                     
                     {task.subtasks.map(subtask =>(
                         <SubtaskCard 

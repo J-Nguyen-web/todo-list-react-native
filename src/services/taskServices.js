@@ -139,6 +139,16 @@ export async function updateTaskService(db, task, id) {
     }
 }
 
+export async function updateTaskComletionService(db, completed, id) {
+    await db.runAsync(
+        `UPDATE tasks
+        set comlpeted =?
+        WHERE id =?`,
+        completed,
+        id
+    )
+}
+
 export async function deleteTask(db, id) {
     return await db.runAsync (
         "DELETE FROM tasks WHERE id = ?",

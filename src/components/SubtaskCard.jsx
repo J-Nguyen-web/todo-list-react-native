@@ -16,8 +16,6 @@ export default function SubtaskCard({subtask}) {
             ...subtask,
             completed: subtask.completed === 0 ? 1 : 0
         }
-
-        console.log('UPDATED SUBTASK', updatedSubtask)
         await updateSubtask(updatedSubtask, subtask.id)
     }
 
