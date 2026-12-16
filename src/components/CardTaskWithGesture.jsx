@@ -1,7 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Alert, View, StyleSheet } from "react-native";
-import { Gesture, GestureDetector } from "react-native-gesture-handler";
-import { scheduleOnRN } from "react-native-worklets";
+import { Gesture, GestureDetector, useCompetingGestures, usePanGesture } from "react-native-gesture-handler";
+import { runOnJS, scheduleOnRN } from "react-native-worklets";
 import Animated, {useAnimatedStyle, useSharedValue, withTiming, LinearTransition} from "react-native-reanimated";
 import CardTask from "./CardTask.jsx";
 import { useNavigation } from "@react-navigation/native";
@@ -32,8 +32,6 @@ import * as Haptics from "expo-haptics"
         const startY = useSharedValue(0);
         const positionHorizontal = useSharedValue(0);
 
-        const navigation = useNavigation();
-
         function confirmDeleteTask (taskId) {
             Alert.alert(
                 'Delete',
@@ -51,10 +49,6 @@ import * as Haptics from "expo-haptics"
                 ]
             )
         }
-
-        // function navigateToEditTask(taskId){
-        //     navigation.navigate("TaskCreateNavigator", {taskId: taskId})
-        // }
         
         const ROW_GAP = 6;
 
@@ -100,30 +94,25 @@ import * as Haptics from "expo-haptics"
             }
         })
 
-        // const editGester = Gesture.Tap()
-        //     .onEnd((event, succes) => {
-        //         if(succes) {
-        //             scheduleOnRN(navigateToEditTask, task.id)
-        //         }
-        //     })
-        const deleteGester = Gesture.Pan()
-            .activeOffsetX([-20, 20]) // да се активира gesture-а при определена дистанция по xоризонтала
-            .onUpdate((event) => {
+        const deleteGester = usePanGesture({
+            activeOffsetX : [-20, 20], // да се активира gesture-а при определена дистанция по xоризонтала
+            onUpdate:(event) => {
                 positionHorizontal.value = Math.min(event.translationX, 0); // only allow card move to the left
-            })
-            .onEnd((event) => {
-                if(event.translationX < -100){
+            },
+            onDeactivate: (event) => {
+                if(!event.canceled && event.translationX < -100) {
                     scheduleOnRN(confirmDeleteTask, task.id)
                 //scheduleOnRN e за да се изпълни JS code, докато сме в React-native (анимациите се извършват в него)
                     return;
                 }
 
                 positionHorizontal.value = withTiming(0) // да се върне в началната си позиция в края (onEnd) на gesture-a кога се премине -100
-            });
+            },
+        });
         
-        const reorderGester = Gesture.Pan()
-            .activateAfterLongPress(300) // активира gesture-a след задържане от половин секунда
-            .onStart(() => {
+        const reorderGester = usePanGesture({
+            activateAfterLongPress: 300, // активира gesture-a след задържане от половин секунда
+            onActivate: () => {
                 startY.value = rowTop - scrollY.value;
                 dragY.value = startY.value;
                 dragScale.value = withTiming(1.06)
@@ -132,8 +121,8 @@ import * as Haptics from "expo-haptics"
                 scheduleOnRN(onDragStart, task.id, index, rowHeight)
                 scheduleOnRN(Haptics.impactAsync); // selectionAsync - при активиране на gesture-a извибрирва (expo-haptic)
                 // scale.value = withTiming(1.06)
-            })
-            .onUpdate((event)=> {
+            },
+            onUpdate: (event)=> {
                 // the overlay follows the finger continuesly
                 dragY.value = startY.value + event.translationY;
 
@@ -142,15 +131,18 @@ import * as Haptics from "expo-haptics"
 
                 // The JS handler changes the order only when the target changes
                 scheduleOnRN(onDragMove, task.id, draggedCenterY)
-            })
+            },
 
-            .onFinalize(() => {
+            onFinalize: () => {
                 // dragScale.value = withTiming(1);
                 scheduleOnRN(onDragEnd, task.id)
-            })
+            }
+        })
 
-        const combinedGesture = Gesture.Race(deleteGester, reorderGester,);
-        // .Race - ще се изпълните този gesture който първо се активира от детектора (за това и му се подава)
+        const combinedGesture = useCompetingGestures(deleteGester, reorderGester,);
+        // .Race - ще се изпълни този gesture който първо се активира от детектора (за това и му се подава)
+        // Remarks-Consider wrapping your gesture configurations with useMemo, 
+        // as it will reduce the amount of work Gesture Handler has to do under the hood when updating gestures.
 
         return (
             <GestureDetector gesture={combinedGesture}>

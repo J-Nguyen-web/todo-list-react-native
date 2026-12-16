@@ -18,9 +18,6 @@ export default function CardTask({task, categories}) {
     const progress = task.subtasks.length > 0 
         ? completedTaskCount / task.subtasks.length
         : 0;
-    console.log('progress - ',progress)
-    console.log(completedTaskCount)
-
 
     async function handleOnComplete() {
         const nextCompleted = task.completed === 0 ? 1: 0;
@@ -72,7 +69,7 @@ export default function CardTask({task, categories}) {
                                     progress={progress}
                                     formatText={(progress)=> `${Math.round(progress*100)}%`}
                                     showsText={true}
-                                    textStyle={{fontSize: 10}}
+                                    textStyle={{fontSize: 9}}
                                     thickness={3}
                                     color={category?.color}
                                     unfilledColor="#dedede"

@@ -9,6 +9,7 @@ import { SQLiteProvider } from 'expo-sqlite';
 import { migrateDbIfNeeded } from './src/database/migrations.js';
 import { TaskProvider } from './src/context/TaskContext.js';
 import { ThemeProvider } from './src/context/ThemeContext.js';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 enableScreens();
 
@@ -19,18 +20,20 @@ export default function App() {
         // actual database persist file
         onInit={migrateDbIfNeeded}
     >
-        <CategoryProvider>
-            <TaskProvider>
-                <ThemeProvider>
-                    <SafeAreaProvider>
-                        <NavigationContainer>
-                            <StatusBar style='auto'/>
-                                <RootNavigator />
-                        </NavigationContainer>
-                    </SafeAreaProvider>
-                </ThemeProvider>
-            </TaskProvider>
-        </CategoryProvider>        
+        <GestureHandlerRootView>
+            <CategoryProvider>
+                <TaskProvider>
+                    <ThemeProvider>
+                        <SafeAreaProvider>
+                            <NavigationContainer>
+                                <StatusBar style='auto'/>
+                                    <RootNavigator />
+                            </NavigationContainer>
+                        </SafeAreaProvider>
+                    </ThemeProvider>
+                </TaskProvider>
+            </CategoryProvider>
+        </GestureHandlerRootView>        
     </SQLiteProvider>
 
 

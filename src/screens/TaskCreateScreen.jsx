@@ -1,8 +1,9 @@
-import { AntDesign, Feather, FontAwesome } from "@expo/vector-icons";
+import { AntDesign, Entypo, Feather, FontAwesome } from "@expo/vector-icons";
 import { StyleSheet, Text, View, TouchableOpacity, TextInput, ScrollView, Button, FlatList } from "react-native";
 import { globalColor } from "../globalStyles.js";
 import { Dropdown } from "react-native-element-dropdown";
 import { useEffect, useState } from "react";
+import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
 import { useSQLiteContext } from "expo-sqlite";
 import { useTasks } from "../context/TaskContext.js";
 import { useCategories } from "../context/CategoryContext.js";
@@ -38,6 +39,18 @@ export default function TaskCreateScreen() {
         label: item.name,
         value: item.id
     }));
+
+    const backgesture = usePanGesture({
+        runOnJS: true,
+        activeOffsetX: 20,
+        failOffsetY: [-15, 15],
+
+        onDeactivate: (event) => {
+            if(!event.canceled && event.translationX > 100) {
+                    navigation.goBack();
+            }
+        }
+    });
 
     useEffect(() => {
 
@@ -130,7 +143,7 @@ export default function TaskCreateScreen() {
         }
     }
 
-        function handleCloseScreen() {
+    function handleCloseScreen() {
             if(isEdit) {
                 navigation.setParams( {taskId: undefined})
                 // taskId се запазва в setParams, за това трябва explicitly да се изчисти
@@ -193,12 +206,13 @@ export default function TaskCreateScreen() {
     }
 
     return (
+        <GestureDetector gesture={backgesture}>
         <ScrollView contentContainerStyle={styles.container} 
                     keyboardShouldPersistTaps = 'handled'>
             <View>
                 <View style={styles.header}>
                     <TouchableOpacity onPress={handleCloseScreen}>
-                        <AntDesign name="close" size={25} color='black' />
+                        <Entypo name="chevron-thin-left" size={25} color='black' />
                     </TouchableOpacity>
                     <Text style={styles.title}>{isEdit ? "Edit Task" : "Create Task"}</Text>
                     <TouchableOpacity onPress={handleTask}>
@@ -365,6 +379,7 @@ export default function TaskCreateScreen() {
                     </TouchableOpacity>
                 </View>
         </ScrollView>
+        </GestureDetector>
     );    
 }
 

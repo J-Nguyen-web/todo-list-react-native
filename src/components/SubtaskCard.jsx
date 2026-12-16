@@ -21,14 +21,14 @@ export default function SubtaskCard({subtask}) {
     return (
         <View style={{flexDirection: 'column'}}>
             <View style={styles.cardContainer}>
-                <Pressable onPress={handleOnComplete}>
+                <Pressable onPress={handleOnComplete} style={{flexDirection: 'row', gap: 9}}>
                     <Ionicons
                         name={subtask.completed ? "checkmark-circle" : "ellipse-outline"}
                         size={22}
                         color={subtask.completed ? "#50a353" : "#999"}
                     />
+                    <Text>{subtask.title}</Text>
                 </Pressable>
-                <Text>{subtask.title}</Text>
             </View>
             <Divider />
         </View>
