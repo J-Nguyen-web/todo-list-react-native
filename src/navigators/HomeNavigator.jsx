@@ -18,7 +18,6 @@ import CardTask from "../components/CardTask.jsx";
 import { useTheme } from "../context/ThemeContext.js";
 
 const username = 'Nguyen' // todo changable depending on the user.username
-const message = 'Be productive' // todo different message depending from the time
 
 
 export default function HomeNavigator() {
@@ -26,6 +25,7 @@ export default function HomeNavigator() {
     const { tasks, tasksReorder, removeTask } = useTasks();
     const { categories } = useCategories();
     const { theme } = useTheme();
+    const message = theme.motivation_message // todo different message depending from the time
 
     const ROW_GAP = 6;
     const favListRef = useRef(null);
@@ -256,22 +256,24 @@ export default function HomeNavigator() {
                     style={[styles.fade, {top: IMAGE_HEIGHT - FADE_HEIGHT,height: FADE_HEIGHT}]}// fade само on bottom of the image
                 />
                 <View style={styles.greeting}>
-                    <Text style={{fontSize: 25}}>
-                        {getTimeGreeting()},
-                    </Text>
-                    <Text style={{fontSize: 30}}>
-                        {username}
-                    </Text>
-                    <Text style={{fontSize: 15}}>
-                        {message}
+                    <Text style={{color: theme.greeting_color}}>
+                        <Text style={{fontSize: 25}}>
+                            {getTimeGreeting()},{'\n'}
+                        </Text>
+                        <Text style={{fontSize: 30}}>
+                            {username}{'\n'}
+                        </Text>
+                        <Text style={{fontSize: 15}}>
+                            {message}{'\n'}
+                        </Text>
                     </Text>
                 </View>
                 <View style={styles.taskContainer}>
                     <View style={styles.favoriteCategories}>
                         <View style={styles.homeTaskHeader}>
-                            <Heading>Favorite Categories</Heading>
+                            <Heading><Text style={{color: theme.daily_tasks_color}}>Favorite Categories</Text></Heading>
                             <TouchableOpacity onPress={() => navigation.navigate("ProfileNavigator", {screen: "MyCategories"})}>
-                                <Heading>Edit</Heading>                             
+                                <Heading><Text style={{color: theme.daily_tasks_color}}>Edit</Text></Heading>                             
                             </TouchableOpacity>
                         </View>
                             <FlatList
@@ -355,8 +357,11 @@ export default function HomeNavigator() {
                     </View>
                     <View style={styles.dayliTasks}>
                         <View style={styles.homeTaskHeader}>
-                            <Heading>Daily Tasks</Heading>
-                            <Heading>Edit</Heading>
+                            
+                                <Heading><Text style={{color: theme.daily_tasks_color}}>Daily Tasks</Text></Heading>
+                                <Heading><Text style={{color: theme.daily_tasks_color}}>Edit</Text></Heading>                                
+                            
+
                         </View>
                     <View style={{flex: 1, position: "relative"}}>
                         <FlatList 

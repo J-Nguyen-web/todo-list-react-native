@@ -250,7 +250,7 @@ export default function TaskCreateScreen() {
                         />                
                     </View>                 */}
                     <View style={styles.partition}>
-                        <Text style={styles.subTitle}>Sub-tasks</Text>
+                        {/* <Text style={styles.subTitle}>Sub-tasks</Text> */}
                         <TouchableOpacity style={styles.createNewElement} onPress={handleAddSubtasks}>
                             <AntDesign name="plus" size={20} color={globalColor.orange} />
                             <Text style={styles.save}>
@@ -278,7 +278,7 @@ export default function TaskCreateScreen() {
                         ))}
                     </View>
                     <View style={styles.partition}>
-                        <Text style={styles.subTitle}>Category</Text>
+                        {/* <Text style={styles.subTitle}>Category</Text> */}
                         { categoryError && (
                             <Text style={styles.errorText}>
                                 {categoryError}
@@ -400,7 +400,7 @@ const styles = StyleSheet.create({
     },
 
     partition: {
-        marginBottom: 35,
+        marginBottom: 25,
         gap: 8
     },
 
