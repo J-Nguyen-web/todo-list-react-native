@@ -17,9 +17,14 @@ export default function HomeNavigator() {
     const [isEdit, setIsEdit] = useState(false);
     const [message, setMessage] = useState(theme.motivation_message)
     const [showPalette, setShowPalette] = useState(false);
-    const [activeColorKey, setActiveColorKey] = useState(null); // which setting will be edit   
+    const [activeColorKeys, setActiveColorKeys] = useState([]); // which setting will be edit   
     const [selectedColor, setSelectedColor] = useState('#000000');
 
+    const colorOptions = [
+        {key:'greeting_color', label:'Greeting'},
+        {key:'fav_category_color', label:'Daily Tasks'},
+        {key:'daily_tasks_color', label:'Favorite Categories'},
+    ]
 
     const SCREEN_WIDTH = Dimensions.get('window').width;
     const backgroundImage = theme.background_image ? { uri: theme.background_image} : require('../../assets/HJZTBMVW8AEeDLM.jpg');
@@ -27,18 +32,34 @@ export default function HomeNavigator() {
     const IMAGE_HEIGHT = SCREEN_WIDTH * (imageSource.height / imageSource.width);
     const FADE_HEIGHT = 160; // fade starts 160 units before image ends
 
-    const navigation = useNavigation();
-
     console.log('draftTheme - ', theme)
 
     function openColorPalette(colorKey) {
-        setActiveColorKey(colorKey)
+        setActiveColorKeys([colorKey])
         setSelectedColor(theme[colorKey])
         setShowPalette(true)
     }
 
+    function handleSelectType(key){
+        setActiveColorKeys(prev => 
+            prev.includes(key) 
+                ? prev.filter(item => item !== key)
+                : [...prev, key]
+        );
+    }
+
+    function handleSelectAll(){
+        setActiveColorKeys(prev =>
+            prev.length === colorOptions.length
+                ? []
+                : colorOptions.map(option => option.key)
+        )
+    }
+
     function handleApplyColor(){
-        updateDraftTheme(activeColorKey, selectedColor);
+        activeColorKeys.forEach(key => {
+            updateDraftTheme(activeColorKeys, selectedColor);
+        })
         setShowPalette(false);
     }
     
@@ -150,15 +171,37 @@ export default function HomeNavigator() {
                     <View style={styles.modalContainer}>
                         <View style={styles.palette}>
                             <ColorPicker 
-                                key={activeColorKey} // key ensure the picker resets when we switch between color settings
+                                key={activeColorKeys} // key ensure the picker resets when we switch between color settings
                                 value={selectedColor}
-                                onCompleteJS={({ hex }) => setSelectedColor(hex)}
+                                onCompleteJS={({ hex }) => setSelectedColor(hex)} // the picker returns HEX value of color
                                 style={{ width: '100%', gap: 20}}
+                                onChangeJS={({ hex }) => setSelectedColor(hex)}
                             >
                                 <Preview />
                                 <Panel1 style={{ height: 200}} />
                                 <HueSlider />
                             </ColorPicker>
+
+                            <Pressable onPress={handleSelectAll}>
+                                <Text>
+                                    {activeColorKeys.length === colorOptions.length
+                                        ? 'Deselect All'
+                                        : 'Select All'}
+                                </Text>
+                            </Pressable>
+
+                            {colorOptions.map(option => (
+                                <Pressable
+                                    key={option.key}
+                                    onPress={() => handleSelectType(option.key)}
+                                >
+                                    <Text>
+                                        {activeColorKeys.includes(option.key) 
+                                        ?(<Text style={{color: 'green'}}>☑</Text>)
+                                        :(<Text style={{color: 'red'}}>☐</Text>)} <Text style={{color: selectedColor}}>{option.label}</Text> 
+                                    </Text>
+                                </Pressable>
+                            ))}
 
                             <TouchableOpacity onPress={handleApplyColor}>
                                 <Text>Apply</Text>
