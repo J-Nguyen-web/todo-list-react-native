@@ -5,14 +5,16 @@ import { useNavigation } from "@react-navigation/native";
 import { useTheme } from "../context/ThemeContext.js";
 import { globalColor } from "../globalStyles.js";
 import { FontAwesome6 } from "@expo/vector-icons";
+import { useState } from "react";
 import Heading from "../components/ui/Heading.jsx";
 import ColorPicker, {Panel1, HueSlider, Preview} from "reanimated-color-picker";
-import { useState } from "react";
 
 
 export default function HomeNavigator() {
     
     const { theme, updateDraftTheme, draftTheme, saveTheme } = useTheme();
+    const navigation = useNavigation();
+
 
     const [isEdit, setIsEdit] = useState(false);
     const [message, setMessage] = useState(theme.motivation_message)
@@ -58,7 +60,7 @@ export default function HomeNavigator() {
 
     function handleApplyColor(){
         activeColorKeys.forEach(key => {
-            updateDraftTheme(activeColorKeys, selectedColor);
+            updateDraftTheme(key, selectedColor);
         })
         setShowPalette(false);
     }
@@ -77,6 +79,7 @@ export default function HomeNavigator() {
     }
     function handleSaveTheme() {
         saveTheme()
+        navigation.navigate('HomeNavigator')
     }
 
     return (
@@ -183,7 +186,11 @@ export default function HomeNavigator() {
                             </ColorPicker>
 
                             <Pressable onPress={handleSelectAll}>
-                                <Text>
+                                <Text style={[
+                                    styles.modalButtons,
+                                    activeColorKeys.length === colorOptions.length && {backgroundColor: '#c0bfbf'}
+                                ]}>                      
+
                                     {activeColorKeys.length === colorOptions.length
                                         ? 'Deselect All'
                                         : 'Select All'}
@@ -197,19 +204,22 @@ export default function HomeNavigator() {
                                 >
                                     <Text>
                                         {activeColorKeys.includes(option.key) 
-                                        ?(<Text style={{color: 'green'}}>☑</Text>)
-                                        :(<Text style={{color: 'red'}}>☐</Text>)} <Text style={{color: selectedColor}}>{option.label}</Text> 
+                                        ?(<View style={styles.selectOptions}><Text style={{color: 'green', fontSize: 20}}>☑</Text><Text style={{color: selectedColor, fontSize: 20}}>{option.label}</Text></View>)
+                                        :(<View style={styles.selectOptions}><Text style={{color: 'red', fontSize: 20}}>☐</Text><Text style={{color: theme[option.key], fontSize: 20}}>{option.label}</Text></View>)} 
                                     </Text>
                                 </Pressable>
                             ))}
 
-                            <TouchableOpacity onPress={handleApplyColor}>
-                                <Text>Apply</Text>
-                            </TouchableOpacity>
+                            <View style={{flexDirection: 'row', margin: 0, alignItems: 'center', gap: 6, justifyContent: 'flex-end'}}>
+                                <TouchableOpacity onPress={handleApplyColor}>
+                                    <Text style={[styles.modalButtons,{backgroundColor: globalColor.orange, fontSize: 18}]}>Apply</Text>
+                                </TouchableOpacity>
 
-                            <TouchableOpacity onPress={handleDismissColor}>
-                                <Text>Dismiss</Text>
-                            </TouchableOpacity>
+                                <TouchableOpacity onPress={handleDismissColor}>
+                                    <Text style={[styles.modalButtons,{backgroundColor: '#c0bfbf'}]}>Dismiss</Text>
+                                </TouchableOpacity>
+                            </View>
+
                         </View>
                     </View>
                 </Modal>
@@ -241,7 +251,7 @@ const styles = StyleSheet.create({
     },
 
     greeting: {
-        alignSelf: 'flex-start',
+        alignSelf: 'flex-start', // prevent horizontal strech
         backgroundColor: 'rgba(255, 255, 255, 0.5)',
         borderRadius: 26,
         paddingHorizontal: 15,
@@ -310,6 +320,25 @@ const styles = StyleSheet.create({
         borderRadius: 20,
         gap: 20,
     },
+    modalButtons: {
+        alignSelf: 'flex-start',
+
+        borderWidth: 1,
+        borderColor: '#ffffff',
+        borderRadius: 9,
+        fontSize: 16,
+        backgroundColor: '#3a76f8',
+        color: 'white',
+        paddingHorizontal:9,
+        paddingVertical: 6,
+        elevation: 6,
+        
+    },
+    selectOptions: {
+        flexDirection: 'row',
+        gap: 8,
+        alignItems: 'center',
+    },    
 
     textField: {
         borderWidth: 1,
