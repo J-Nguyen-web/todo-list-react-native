@@ -7,6 +7,8 @@ import { globalColor } from "../globalStyles.js";
 import { FontAwesome6 } from "@expo/vector-icons";
 import { useState } from "react";
 import Heading from "../components/ui/Heading.jsx";
+import * as ImagePicker from 'expo-image-picker';
+import {File, Directory, Paths } from 'expo-file-system'
 import ColorPicker, {Panel1, HueSlider, Preview} from "reanimated-color-picker";
 
 
@@ -35,6 +37,55 @@ export default function HomeNavigator() {
     const FADE_HEIGHT = 160; // fade starts 160 units before image ends
 
     console.log('draftTheme - ', theme)
+
+    const pickImage = async ()=> {
+        try{
+            // request permision
+            const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+
+            if(!permission.granted) {
+                alert('Gallery permission is required.')
+                return;
+            }
+
+            // Open photo library
+            const result = await ImagePicker.launchImageLibraryAsync({
+                mediaTypes: ['images'],
+                allowsEditing: true,
+                aspect: [16,9],
+                quality: 1,
+            });
+
+            if (result.canceled) return;
+
+            // Get selected image
+            const imageUri = result.assets[0].uri;
+
+            // Create app directory
+            const imageDirectory = new Directory(
+                Paths.document,
+                'theme-images'
+            );
+
+            imageDirectory.create({ idempotent: true });
+
+            // COpy image to permanent storage
+            const extension = imageUri.split('.').pop().split('?')[0] || 'jpg';
+            const destination = new File(
+                imageDirectory,
+                `background-${Date.now()}.${extension}`
+            );
+
+            const source = new File(imageUri);
+
+            await source.copy(destination);
+
+            // Update draft theme
+            updateDraftTheme('background_image', destination.uri);
+        } catch (error) {
+            console.error('Image picker error:', error);
+        }
+    }
 
     function openColorPalette(colorKey) {
         setActiveColorKeys([colorKey])
@@ -98,6 +149,12 @@ export default function HomeNavigator() {
                     colors={['rgba(245, 245, 245, 0)',"#ffffff"]}
                     style={[styles.fade, {top: IMAGE_HEIGHT - FADE_HEIGHT,height: FADE_HEIGHT}]}// fade само on bottom of the image
                 />
+
+                <Pressable style={styles.imageButton} onPress={pickImage}>
+                    <Text style={{fontWeight: '700'}}>Change Image</Text>
+                    <FontAwesome6 name="edit" size={22} color='' />
+                </Pressable>
+
                 <View style={styles.greeting}>
                     <TouchableOpacity onPress={() => openColorPalette('greeting_color')} style={styles.editLine}>
                         <Text style={{fontSize: 25, color: draftTheme.greeting_color}}>
@@ -128,7 +185,7 @@ export default function HomeNavigator() {
                     ):(
                         <View>
                         <TouchableOpacity onPress={handleEditMessege} style={styles.editLine}>
-                            <Text style={{fontSize: 15}}>
+                            <Text style={{fontSize: 15, fontWeight: '700'}}>
                                 Edit message
                             </Text>                             
                         <FontAwesome6 name="edit" size={22} color='' />
@@ -247,6 +304,20 @@ const styles = StyleSheet.create({
 
     editLine: {
         flexDirection: 'row',
+        gap: 18,
+    },
+
+    imageButton:{
+        position: "absolute",
+        flexDirection: 'row',
+        alignItems: 'center',
+        alignSelf: 'flex-start', // prevent horizontal strech
+        backgroundColor: 'rgba(255, 255, 255, 0.5)',
+        borderRadius: 26,
+        paddingHorizontal: 15,
+        paddingVertical: 8,
+        margin: 15,
+        left: 200,
         gap: 18,
     },
 
