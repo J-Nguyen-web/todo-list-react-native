@@ -51,9 +51,9 @@ export default function HomeNavigator() {
             // Open photo library
             const result = await ImagePicker.launchImageLibraryAsync({
                 mediaTypes: ['images'],
-                allowsEditing: true,
-                aspect: [16,9],
-                quality: 1,
+                allowsEditing: false, // behaviour can vary on various OS
+                // aspect: [16,9], // we may use 1:1 or 9:16 so it will be not able for now
+                quality: 0.8, // 1 is highest - 0 is lowest
             });
 
             if (result.canceled) return;
@@ -67,7 +67,7 @@ export default function HomeNavigator() {
                 'theme-images'
             );
 
-            imageDirectory.create({ idempotent: true });
+            imageDirectory.create({ idempotent: true }); // idempotent - ако не съществува създай
 
             // COpy image to permanent storage
             const extension = imageUri.split('.').pop().split('?')[0] || 'jpg';
@@ -82,6 +82,8 @@ export default function HomeNavigator() {
 
             // Update draft theme
             updateDraftTheme('background_image', destination.uri);
+            console.log('File exists:', destination.exists);
+console.log('File URI:', destination.uri);
         } catch (error) {
             console.error('Image picker error:', error);
         }

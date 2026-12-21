@@ -38,10 +38,23 @@ export default function HomeNavigator() {
     const [activeTaskId, setActiveTaskId] = useState(null);
 
     const SCREEN_WIDTH = Dimensions.get('window').width;
+    const containerRef = useRef(null);
+    const favoriteCategoriesRef= useRef(null);
     const backgroundImage = theme.background_image ? { uri: theme.background_image} : require('../../assets/HJZTBMVW8AEeDLM.jpg');
-    const imageSource = Image.resolveAssetSource(backgroundImage);
-    const IMAGE_HEIGHT = SCREEN_WIDTH * (imageSource.height / imageSource.width);
+    const [backgroundHeight, setBackgroundHeight] = useState(0);
     const FADE_HEIGHT = 160; // fade starts 160 units before image ends
+    //const imageSource = Image.resolveAssetSource(backgroundImage); // resolve a static bundled asset (require()) into its underlying asset information
+    const measureBackgroundHeight = () => {
+        if (!favoriteCategoriesRef.current || !containerRef.current) return;
+
+        favoriteCategoriesRef.current.measureLayout(
+            containerRef.current,
+            (x,y) => {
+                setBackgroundHeight(y);
+            },
+            (error) =>console.log('Layout measurment error - ', error)
+        );
+    }
 
     const navigation = useNavigation();
 
@@ -241,20 +254,31 @@ export default function HomeNavigator() {
             style={{flex: 1, backgroundColor: '#ffffff'}}
             edges={['left', 'right']}
         >
-            <View style={styles.container}>
-                <Image
-                    source={backgroundImage}
-                    style={[styles.backgroundImage,{width: SCREEN_WIDTH,height: IMAGE_HEIGHT,}]}
-                    resizeMode="contain"
-                />
+            <View ref={containerRef} style={styles.container}>
+                {backgroundHeight > 0 && (
+                    <Image
+                        source={backgroundImage}
+                        style={[styles.backgroundImage,{width: SCREEN_WIDTH,height: backgroundHeight,}]}
+                        resizeMode="cover"
+                        pointerEvents="none"
+                    />                
+                )}
 
-                <LinearGradient
-                    colors={[
-                        'rgba(245, 245, 245, 0)',
-                        "#ffffff"
-                    ]}
-                    style={[styles.fade, {top: IMAGE_HEIGHT - FADE_HEIGHT,height: FADE_HEIGHT}]}// fade само on bottom of the image
-                />
+                {backgroundHeight > 0 && (
+                    <LinearGradient
+                        colors={[
+                            'rgba(245, 245, 245, 0)',
+                            "#ffffff"
+                        ]}
+                        style={
+                            [styles.fade,
+                                {top: Math.max(0, backgroundHeight - FADE_HEIGHT),
+                                height: Math.min(FADE_HEIGHT, backgroundHeight) }
+                            ]}// fade само on bottom of the image
+                            pointerEvents="none"
+                />                
+                )}
+
                 <View style={styles.greeting}>
                     <Text style={{color: theme.greeting_color}}>
                         <Text style={{fontSize: 25}}>
@@ -269,7 +293,11 @@ export default function HomeNavigator() {
                     </Text>
                 </View>
                 <View style={styles.taskContainer}>
-                    <View style={styles.favoriteCategories}>
+                    <View 
+                        style={styles.favoriteCategories}
+                        ref={favoriteCategoriesRef}
+                        onLayout={measureBackgroundHeight}
+                    >
                         <View style={styles.homeTaskHeader}>
                             <Heading><Text style={{color: theme.daily_tasks_color}}>Favorite Categories</Text></Heading>
                             <TouchableOpacity onPress={() => navigation.navigate("ProfileNavigator", {screen: "MyCategories"})}>
@@ -420,21 +448,23 @@ export default function HomeNavigator() {
 }
 
 const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-    },
+container: {
+    flex: 1,
+    position: 'relative',
+},
 
-    backgroundImage: {
-        position: 'absolute',
-        top: 0,
-        left: 0,
-    },
-    
-    fade: {
-        position: 'absolute',
-        left: 0,
-        right: 0,
-    },
+backgroundImage: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+},
+
+fade: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+},
+
 
     greeting: {
         alignSelf: 'flex-start',
