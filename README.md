@@ -1,6 +1,8 @@
 # To-Do List – React Native
 
-A mobile task-management application built with **React Native** and **Expo**. The app allows users to create, organize, update, complete, and delete tasks, with task data stored locally in an SQLite database.
+A feature-rich mobile task-management application built with **React Native, EXPO and SQLite**. Designed to help users organize their daily activities through customizable categories, subtasks, tasks progress tracking, and an interactive user interface.
+
+The app uses a local SQLite database for persistent storage witho no dependency on a remote backend or cloud database.
 
 ---
 
@@ -24,44 +26,71 @@ A mobile task-management application built with **React Native** and **Expo**. T
 
 ## 1. Project Overview
 
-The To-Do List application is designed to help users manage everyday tasks in one place. It provides functionality for creating and editing tasks, organizing them into categories, changing their completion status, and viewing tasks through different screens.
+This project is a personal task managment application developed using React Native and EXPO
 
-The application is built with React Native and runs through Expo. It uses **SQLite for local data persistence**, so task and category data is stored on the device rather than relying on a remote backend.
+The main objective was to build a mobile application that goes beyond basic task creation and deletion, providing users with tools to organize their activities (for anxiety burned out), break larget tasks into smaller steps(anti-procastinating mechanism for small reward on the way), monitor progress, and customize their working environment.
 
-The project focuses on practical mobile-development concepts, including component-based UI development, navigation, asynchronous database operations, reusable services, gestures, and animations.
+The application follows a component-based architecture, separating UI components aplication state, navigation and database operation into distinct responsibilities.
+
+One of the main architectural decision was to use SQLite as the primary data storage solution. This allows the application to maintain structured, persistent data directly on the device without requiring an external backend.
+
+The project also explores several practical aspect of mobile development, includin gesture recognition, animations, asynchronous operations, state managment and native device integration.
 
 ## 2. Features
 
 ### Task Management
 
-- Create new tasks.
-- Edit existing tasks.
-- Delete tasks.
+- Create new tasks, Delete, Edit existing tasks.
 - Mark tasks as completed or active.
 - View all tasks and access task-specific screens.
 - Store task information locally between application sessions.
+- Access tasks through different application screens.
+- Organize tasks using categories.
 
-### Categories
+### Subtask and Progress Tracking
+- Break larger tasks into smaller subtasks.
+- Create, edit and manage individual subtasks.
+- Mark subtask as completed independently.
+- Track task progress based on completed subtasks.
+- Display completion progress through a visual progress indicatior.
+- Maintain a custom ordering of subtasks.
 
-- Organize tasks by category.
+### Categories and Organization
+
+- Create and manage categories.
 - Assign a category when creating or editing a task.
+- Customize category colors and backgrounds images.
+- Mark frequently used categories as favorites.
+- Display favorite categories separetly for easier access.
 - Filter the task list by selecting a category.
 - Work with customizable categories.
 
-### Task Details and Scheduling
+### Interactive Task Managment
 
-- Add a task title and description.
-- Associate tasks with a date and time where supported by the task form.
-- Use a date/time picker when setting scheduling information.
+- Reorder tasks using drag gesture.
+- Delete tasks through swipe interactions.
+- Use animated task-card interactions.
+- Receive haptic feedback during supported interactions.
 
-### User Experience
+### Theme Customization
+
+- Customize the applications's greeting appearance.
+- Change color used by different sections of the Home screen.
+- Customize the motivational message.
+- Select a personal background image from the device's photo library.
+- Preview customization changes before saving them.
+- Apply or discard changes through the theme editor
+
+### User Interface
 
 - Bottom-tab and stack-based navigation.
+- Reusable components.
 - Different task-card presentations across screens.
 - Gesture-based interactions.
-- Animations powered by React Native Reanimated.
+- Animated transition powered by React native Reanimated.
 - Haptic feedback through Expo Haptics.
-- Import and export functionality for app data.
+- Import and export functionality for app data. todo
+- Responsive layouts using React Native components.
 
 ## 3. Technologies
 
