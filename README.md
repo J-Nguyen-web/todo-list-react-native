@@ -96,21 +96,33 @@ The project also explores several practical aspect of mobile development, includ
 
 | Technology | Purpose |
 |---|---|
-| React Native | Cross-platform mobile application framework |
-| Expo | Development environment and native module integration |
-| JavaScript | Application logic |
-| React Navigation | Bottom-tab and stack navigation |
-| Expo SQLite | Local relational database |
+| Reanimated Color Picker | Color selection and customization |
 | React Native Reanimated | Animations and transitions |
+| React Native | Cross-platform mobile application framework |
+| React Native Worklets | Worklet-based animations and gesture execution |
 | React Native Gesture Handler | Gesture-based interactions |
-| Expo Haptics | Haptic feedback |
-| Expo DateTimePicker | Native date and time selection |
 | React Native Element Dropdown | Dropdown selection components |
-| Expo Vector Icons | Interface icons |
+| React Native SVG | Vector Graphics and progress indicators |
+| React Native Progress | Progress Visualizations |
+| React Navigation 7 | Bottom-tab and stack navigation |
+| React Context API | Shared application state |
 | Lodash | Utility functions |
+| Expo SDK 58 | Development environment and native module integration |
+| Expo SQLite | Local relational database |
+| Expo Haptics | Haptic feedback |
+| Expo ImagePicker | Accesing device image library |
+| Expo DateTimePicker | Native date and time selection |
+| Expo Vector Icons | Interface icons |
+| Expo LinearGradient | Gradient backgrounds and visual effects |
+| JavaScript | Application logic and functionality |
 | emoji-regex | Emoji-related text handling |
 
-The project uses Expo SDK 57 and React Native 0.86.3 as specified in the current `package.json`.
+### Core Version
+
+- EXPO SDK: 58
+- REACT NATIVE: 0.88.1
+- REACT: 19.3.0
+- JAVASCRIPT
 
 ## 4. Project Structure
 
@@ -165,23 +177,52 @@ npm run android
 npm run ios
 npm run web
 ```
-
+// todo install via QR-code 
 Use the Expo development server to open the application on a compatible device or emulator.
 
 ## 6. Application Architecture
 
-The application follows a component-based architecture. Screens compose reusable UI components, while database-related operations are handled asynchronously through SQLite.
+The application follows a modular, component-based architecture. Screens compose reusable UI components, while database-related operations are handled asynchronously through SQLite. Each part of the application has a define responsibility, helping to keep UI rendering, state managment, navigation, and data persistance separated.
 
-The main responsibilities are separated into the following areas:
+### Main Architectural Layers:
 
-- **Screens:** Present the different task views and application features.
-- **Components:** Provide reusable interface elements.
+- **Screens:** 
+Represent individual application views and combine reusable components to implement spcific functionality
+
+- **Components:** 
+
+Reusable UI elements responsible for displaying information and handling user interactions.
+Examples includes task card, category card, buttons, progress indicators, and other interface elements
+
+- **Context:** 
+Manage shared application state using  React Context API.
+
+The application uses separate context for different areas of responsibility:
+- CategoryProvider - manage category-related state and operations.
+- TaskProvider - manage task-related state and operations.
+- ThemeProvider - manage saved and temporary theme settings
+
+
 - **Navigation:** Controls movement between tab screens and stack screens.
 - **Database layer:** Initializes the local database and executes SQL operations.
-- **Services:** Encapsulate operations such as creating, updating, and deleting records.
+- **Services:** Encapsulate database operations and provide reusable methods for interacting with SQLite        .
 - **Assets:** Stores static resources used by the application.
 
 This separation keeps UI rendering independent from the SQL statements used to persist data.
+
+Provider Hierarchy
+
+the application uses the following provider structure:
+
+    <SQLiteProvider>
+        <GestureHandlerRootView>
+            <CategoryProvider>
+                <TaskProvider>
+                    <ThemeProvider>
+                        <SafeAreaProvider>
+                            <NavigationContainer>
+
+This arrangment ensure database access shared application state are available to the components that depend on them.
 
 ## 7. Database and Local Storage
 
