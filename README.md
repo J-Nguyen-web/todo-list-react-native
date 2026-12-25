@@ -35,6 +35,7 @@ The application follows a component-based architecture, separating UI components
 One of the main architectural decision was to use SQLite as the primary data storage solution. This allows the application to maintain structured, persistent data directly on the device without requiring an external backend.
 
 The project also explores several practical aspect of mobile development, includin gesture recognition, animations, asynchronous operations, state managment and native device integration.
+---
 
 ## 2. Features
 
@@ -91,6 +92,7 @@ The project also explores several practical aspect of mobile development, includ
 - Haptic feedback through Expo Haptics.
 - Import and export functionality for app data. todo
 - Responsive layouts using React Native components.
+---
 
 ## 3. Technologies
 
@@ -123,6 +125,7 @@ The project also explores several practical aspect of mobile development, includ
 - REACT NATIVE: 0.88.1
 - REACT: 19.3.0
 - JAVASCRIPT
+---
 
 ## 4. Project Structure
 
@@ -179,6 +182,7 @@ npm run web
 ```
 // todo install via QR-code 
 Use the Expo development server to open the application on a compatible device or emulator.
+---
 
 ## 6. Application Architecture
 
@@ -223,20 +227,50 @@ the application uses the following provider structure:
                             <NavigationContainer>
 
 This arrangment ensure database access shared application state are available to the components that depend on them.
+---
 
 ## 7. Database and Local Storage
 
 ### SQLite
 
-The application uses **Expo SQLite** with a local database named `todo.db`.
+The application uses **Expo SQLite** with a local database named `todo.db` and contains the information required to manage tasks, categories and subtasks.
 
 SQLite is a relational database stored on the device. It does not require a remote server or an internet connection for the application's local task-management operations.
 
 The database is used to persist task and category information. Data is read from and written to SQLite through asynchronous database operations.
 
+### Database Structure
+
+The database consists of three primary tables.
+
+| Table | Responsibility |
+|---|---|
+| tasks | stores task information, completion status and category relationships. |
+| categories | Stores category names, vvisual customization settings, and favorite status. |
+| subtasks | Stores individual subtasks, completion status and ordering information. |
+
+### Relationships the database uses relational identifiers to connect related records.
+
+- A task can belong to a category through category_id.
+- A task can have multiple subtasks.
+- Each subtask belongs to its corresponding task.
+- Subtasks maintain their own position within a task.
+
+There relationships allow the application to retrieve and update related information without duplicating entire records.
+
+### Database implementation
+
+The database layer includes several importan implementation details:
+
+- **SQLite Foreign-key constraints:** Enforces relationships between tasks, categories and subtasks.
+- **WAL journal mode:** Configures SQLite Write-Ahead Logging mode to improve read/write concurrency.
+- Parameterized SQL queries: Uses bound parameters for database values to reduce SQL injection risks.
+- Asynchronous database operations: Uses Expo SQLite's asyncronous API (runAsync, getAllAsync and execAsync).
+
+
 ### Persistence
 
-The application does not depend on AsyncStorage or a hosted database for its task storage. Instead, SQLite provides structured storage and supports operations such as:
+The application does not depend on AsyncStorage, Firebase or a hosted database for its task storage. Instead, SQLite provides structured storage and supports operations such as:
 
 - Selecting records for display.
 - Inserting new tasks.
@@ -246,6 +280,7 @@ The application does not depend on AsyncStorage or a hosted database for its tas
 - Associating tasks with categories.
 
 Database changes are performed with parameterized SQL queries, keeping values separate from the SQL statement.
+---
 
 ## 8. Task Management
 
@@ -261,7 +296,7 @@ Task screens retrieve records from SQLite and display them in the appropriate li
 
 ### Update
 
-When a task is edited, the application updates the corresponding database record using its unique task ID.
+Existing tasks can be modified using their unique identifiers. When a task is edited, the application updates the corresponding database record using its unique task ID.
 
 The update operation changes the relevant task fields, such as its title, description, category, and update timestamp.
 
@@ -276,7 +311,28 @@ Toggling the completion state updates the task record in SQLite. This allows the
 
 ### Delete
 
+Tasks can be deleted through the application's tasks-managment functionality. 
+
+Database operations are performed through dedicated service functions rather than directly inside presentation components.
+
 Deleting a task removes the corresponding record from the local database using its ID.
+
+### Subtasks and Progress Calculation
+
+Subtasks provide a way to divide larger tasks into smaller, manageable actions.
+
+Each subtask has its own completion state.
+
+Task progress is calculated using the relationship between completed subtasks and the total number of subtasks.
+
+This allows the application to display a completion percentage instead of relying exclusively on a simple completed/not-completed state.
+
+### Task Reordering
+
+Tasks can be reordered through drag gestures.
+
+The application maintain the updated ordering so that the tasks list eflects the user's preffered arrangment.
+---
 
 ## 9. Categories and Filtering
 
