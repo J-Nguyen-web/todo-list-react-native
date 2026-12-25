@@ -23,9 +23,24 @@ export async function getCategories(db){
 }
 
 export async function updateCategoryService(db, id, updates){
+    // подсигуряват че няма да се създаде запис със несъщестуващи полета
+    const allowedFields = [
+        'name',
+        'icon',
+        'color',
+        'background',
+        'favorite',
+    ]
 
     // upgraded method - при който може да се предава само това което ще update, вместо целия category object
     const fields = Object.keys(updates);
+
+    if(fields.length === 0) return;
+    const invalidFields = fields.filter(field => !allowedFields.includes(field));
+
+    if(invalidFields.length > 0){
+        throw new Error(`Invalid category fields: ${invalidFields.join(', ')}`)
+    }
     const values = Object.values(updates);
     const setClause = fields.map(field => `${field} = ?`).join(', ')
     // създаава поредица от параметри(fields) като се разграничават от запетайка, 

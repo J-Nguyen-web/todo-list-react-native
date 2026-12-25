@@ -1,6 +1,10 @@
 export async function createTaskService(db, task) {
     const now = new Date().toISOString();
 
+    return await db.withTransactionAsync(async () => {
+    //if operation inside the transaction fails, 
+    // SQLite rolls back the transaction instead of leaving partially created data.
+  
     const result = await db.runAsync(
         `
         INSERT INTO tasks (
@@ -55,6 +59,7 @@ export async function createTaskService(db, task) {
         );
     }
     return result.lastInsertRowId;
+    });
 }
 
 export async function getTasksService(db) {
@@ -97,7 +102,6 @@ export async function getTasksService(db) {
 
                 createdAt: task.created_at,
                 updatedAt: task.updated_at,
-                subtasks,
             };
         })
     );
@@ -106,6 +110,9 @@ export async function getTasksService(db) {
 }
 
 export async function updateTaskService(db, task, id) {
+
+    await db.withTransactionAsync(async ()=> {
+
     await db.runAsync(
         `UPDATE tasks
         SET 
@@ -137,6 +144,7 @@ export async function updateTaskService(db, task, id) {
             subtask.id
         )       
     }
+    });
 }
 
 export async function updateTaskComletionService(db, completed, id) {
