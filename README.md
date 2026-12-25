@@ -340,7 +340,27 @@ Categories provide a way to organize tasks and make larger task lists easier to 
 
 A task can be associated with a category through its category ID. This relationship allows the application to retrieve or filter tasks belonging to a particular category.
 
-The task list supports category-based filtering. Selecting a category card or category option changes which tasks are displayed.
+### Category Management
+
+Categories can be customized through their available properties, including:
+
+- Name
+- Icon
+- Color
+- Background
+- Favorite status
+
+Category information is stored in SQLite, allowing customization to persist between application sessions.
+
+### Favorite Categories
+
+Frequently used categories can be marked as favorites.
+
+This provides a more convenient way to acess commonly used task groups without having to navigate through the entire category collection.
+
+### Filtering
+
+The application supports category-based filtering. Selecting a category card or category option changes which tasks are displayed.
 
 Category filtering is handled through the screen/navigation state and the task data retrieved from SQLite. The selected category determines the subset of tasks shown in the list.
 
@@ -350,7 +370,10 @@ The application uses **React Navigation** with bottom tabs and stack navigation.
 
 - **Bottom-tab navigation** provides access to the main sections of the application.
 - **Stack navigation** is used for screens that are opened from another screen, such as task-related screens.
-- **Navigation parameters** allow screens to receive values such as a task ID or category ID.
+- **Navigation parameters** allow screens to receive values such as a task ID or category ID.THis allows the same screen to handle both task creation and modification without manintainig two separate implementation.
+###  Shared Screens
+
+Reusing screens for related operations reduces duplicated UI and buisness logic.
 
 The application also handles tab interactions. For example, selecting a tab can reset or update the active task filter so that the user can return to the unfiltered task list.
 
