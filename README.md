@@ -127,25 +127,7 @@ The project also explores several practical aspect of mobile development, includ
 - JAVASCRIPT
 ---
 
-## 4. Project Structure
-
-The repository separates application source code, static assets, and Expo configuration.
-
-```text
-todo-list-react-native/
-├── assets/                  # Static application assets
-├── src/                     # Application source code
-├── App.js                   # Root application component
-├── index.js                 # Application entry point
-├── app.json                 # Expo configuration
-├── babel.config.js           # Babel configuration
-├── package.json              # Dependencies and npm scripts
-├── package-lock.json         # Locked dependency versions
-```
-
-The `src` directory contains the application implementation. Database operations, screens, navigation, reusable components, and related logic are kept within the source code rather than being placed in the root configuration files.
-
-## 5. Installation and Setup
+## 4. Installation and Setup
 
 ### Prerequisites
 
@@ -184,7 +166,7 @@ npm run web
 Use the Expo development server to open the application on a compatible device or emulator.
 ---
 
-## 6. Application Architecture
+## 5. Application Architecture
 
 The application follows a modular, component-based architecture. Screens compose reusable UI components, while database-related operations are handled asynchronously through SQLite. Each part of the application has a define responsibility, helping to keep UI rendering, state managment, navigation, and data persistance separated.
 
@@ -229,7 +211,7 @@ the application uses the following provider structure:
 This arrangment ensure database access shared application state are available to the components that depend on them.
 ---
 
-## 7. Database and Local Storage
+## 6. Database and Local Storage
 
 ### SQLite
 
@@ -282,7 +264,7 @@ The application does not depend on AsyncStorage, Firebase or a hosted database f
 Database changes are performed with parameterized SQL queries, keeping values separate from the SQL statement.
 ---
 
-## 8. Task Management
+## 7. Task Management
 
 Task management implements the main CRUD operations: Create, Read, Update, and Delete.
 
@@ -334,7 +316,7 @@ Tasks can be reordered through drag gestures.
 The application maintain the updated ordering so that the tasks list eflects the user's preffered arrangment.
 ---
 
-## 9. Categories and Filtering
+## 8. Categories and Filtering
 
 Categories provide a way to organize tasks and make larger task lists easier to navigate.
 
@@ -363,6 +345,54 @@ This provides a more convenient way to acess commonly used task groups without h
 The application supports category-based filtering. Selecting a category card or category option changes which tasks are displayed.
 
 Category filtering is handled through the screen/navigation state and the task data retrieved from SQLite. The selected category determines the subset of tasks shown in the list.
+
+## 9 Theme Customization
+
+The application includes a theme editor that allows users to personalize the Home screen.
+
+Rather than applying one global color the entire application, the editor provides control over specific visual elements.
+
+### Customization Options
+
+- Greeting text color.
+- Daily task section color.
+- Favorite categories section color.
+- Motivational Message
+- Home screen background image.
+
+### Draft and Saved Settings
+
+Theme customization uses a distinction betwee saved settings and temporary editing state.
+
+The theme context maintains:
+
+- **savedTheme** - the currently persisted theme configuration.
+- **draftTheme** - temporary setting being edited.
+- **isEditing** - indicates wheter the editor is active.
+- **isLoading** - track the loading state.
+
+This allows users to experiment with customization without immediately changing the saved configuration 
+
+### Editing Workflow
+
+The theme editor supports three main operations:
+
+**Begin editing**
+Creates a temporary editing state based on the saved configuration.
+
+**Save changes**
+Applies the edited configuration and persists the new settings.
+
+**Discard changes**
+Abandons unsaved modifications and restores the previous saved configuration.
+
+This approach separates the editing experience from the persistence layer and avoids saving every individual change immediately.
+
+### Background Image Section
+
+The application uses Expo ImagePicker to access images from the device's photo library.
+
+The selected image can be used as a personalized Home Screen background.
 
 ## 10. Navigation and User Interactions
 
